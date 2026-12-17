@@ -818,7 +818,7 @@ html { scrollbar-color: var(--lead-primary) #f5f5ff; }
     height: 300px;
     transform: translateX(-50%);
     pointer-events: none;
-    background-image: url("images/heroes/hero-04-emerald.png");
+    background-image: url("images/heroes/hero-04-emerald.webp");
     background-repeat: no-repeat;
     background-size: auto 300px;
     background-position: 79% bottom;

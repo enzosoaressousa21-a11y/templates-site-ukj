@@ -269,8 +269,6 @@
       <div class="lead-review-grid">${reviews.slice(0, 3).map((review) => `<article class="lead-review-card"><div class="lead-review-head"><span class="lead-review-avatar">${escapeHtml((review.name || "C").slice(0, 1))}</span><div><strong>${escapeHtml(review.name || "Customer")}</strong><small>${escapeHtml(review.when || "Public Google review")}</small></div><span class="lead-google" aria-label="Google review">G</span></div><div class="lead-review-stars" aria-label="${Number(review.rating || 5)} out of 5 stars">★★★★★</div><p>${escapeHtml(review.text || "")}</p></article>`).join("")}</div>
       <div class="lead-trust-badges" aria-label="Business trust badges">
         <a class="lead-google-review-badge" href="${escapeHtml(reviewsUrl)}" target="_blank" rel="noopener" aria-label="Read our Google reviews"><span>G</span><strong>Google<br>Reviews</strong></a>
-        <div class="lead-trust-badge"><img src="images/badges/trusted-trader.png" alt="Trusted Trader Derbyshire County Council"></div>
-        <div class="lead-trust-badge lead-gas-safe-badge"><img src="images/badges/gas-safe-register.png" alt="Gas Safe Register"></div>
       </div>
     </div>`;
     setList("b7d38f7", [`${business.rating || "Publicly"} rated from ${business.reviewCount || reviews.length} public reviews.`]);

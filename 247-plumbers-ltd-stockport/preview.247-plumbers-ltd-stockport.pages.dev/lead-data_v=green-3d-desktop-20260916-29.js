@@ -5,7 +5,7 @@ window.LEAD_DATA = {
     "primaryStrong": "#557c27",
     "accent": "#d3e8ba",
     "dark": "#1c2411",
-    "heroImage": "images/heroes/hero-04-emerald.png"
+    "heroImage": "images/heroes/hero-04-emerald.webp"
   },
   "business": {
     "name": "247 Plumbers Ltd Stockport",
@@ -49,32 +49,32 @@ window.LEAD_DATA = {
     {
       "title": "Drain Cleaning",
       "text": "Professional drain cleaning for slow-running waste pipes, helping to clear build-up before it turns into a blockage.",
-      "image": "images/services-487/service-05-drain-unclogging.png"
+      "image": "images/foto5-1024x683.jpg.webp"
     },
     {
       "title": "Drain Unblocking",
       "text": "Targeted clearance for blocked internal or external drains, with the cause assessed before the work starts.",
-      "image": "images/services-drain/drain-unblocking.png"
+      "image": "images/foto1-1-1024x683.jpg.webp"
     },
     {
       "title": "Toilet Unblocking",
       "text": "Safe, practical help for a blocked toilet, restoring normal use while keeping disruption to a minimum.",
-      "image": "images/services-drain/toilet-unblocking.png"
+      "image": "images/foto3-1-1024x683.jpg.webp"
     },
     {
       "title": "Drain Jetting",
       "text": "High-pressure drain jetting to break through stubborn debris and help clean longer runs of pipework.",
-      "image": "images/services-drain/drain-jetting.png"
+      "image": "images/foto2-1-1024x683.jpg.webp"
     },
     {
       "title": "Bath & Sink Unblocking",
       "text": "Clearance for blocked baths and sinks caused by hair, soap residue or everyday debris in the waste pipe.",
-      "image": "images/services-drain/bath-sink-unblocking.png"
+      "image": "images/foto4-1.jpg.webp"
     },
     {
       "title": "Emergency Drain Call Out",
       "text": "For an urgent drainage problem, call the team directly so they can confirm availability and the appropriate response.",
-      "image": "images/services-drain/emergency-drain-callout.png"
+      "image": "images/foto5-1024x683.jpg.webp"
     }
   ],
   "reasons": [
@@ -108,7 +108,7 @@ window.LEAD_DATA = {
     "title": "Local plumbing support for Stockport",
     "lead": "247 Plumbers Ltd Stockport provides plumbing, heating, boiler and drainage support across Stockport.",
     "body": "Share the issue and your address with the team so they can confirm the appropriate next step and current availability.",
-    "image": "images/about-247-plumbers-storefront.png",
+    "image": "images/foto1-1-1024x683.jpg.webp",
     "audiences": [
       "Plumbing repairs and maintenance",
       "Heating and boiler support",
