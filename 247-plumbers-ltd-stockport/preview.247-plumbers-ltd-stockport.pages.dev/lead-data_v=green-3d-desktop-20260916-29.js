@@ -11,7 +11,7 @@ window.LEAD_DATA = {
     "name": "247 Plumbers Ltd Stockport",
     "shortName": "247 Plumbers Ltd Stockport",
     "category": "Plumber",
-    "logo": "images/247-plumbers-official-icon.png",
+    "logo": "images/lead-logo.svg",
     "website": "https://247plumberstockport.co.uk/",
     "phoneDisplay": "01298 432477",
     "phoneHref": "+441298432477",
