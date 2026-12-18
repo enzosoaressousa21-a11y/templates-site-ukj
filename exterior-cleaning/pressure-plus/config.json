@@ -1,0 +1,48 @@
+{
+  "code": "UK0007",
+  "slug": "pressure-plus",
+  "company_name": "Pressure Plus",
+  "city": "Nottingham",
+  "phone": "07565 194281",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "decking"
+  ],
+  "description_en_gb": "Pressure Plus offers pressure washing, driveway cleaning, patio cleaning, decking in the Nottingham area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://facebook.com/pressure.plus4000",
+  "instagram_url": "https://instagram.com/carladt83",
+  "palette": {
+    "primary": "#077f9c",
+    "accent": "#22d3ee",
+    "dark": "#0b2b33",
+    "tint": "#ebf4f7"
+  },
+  "phone_href": "tel:+447565194281",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      98
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "313e195ee128e44622a8d134ff190dd82f8119c613e8cbf36508929773e073f6",
+    "hero_desktop": "f1cf644c6a7b0f679b3e98de921415f09d063cb686a7c771413a113843cd1a3b",
+    "hero_mobile": "f576c2f333f2985b4fa0efefa3610dbfba4c28baa4e0daa6728c51cd4ea0074a"
+  }
+}

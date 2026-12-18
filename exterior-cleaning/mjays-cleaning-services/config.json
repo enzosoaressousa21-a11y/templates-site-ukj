@@ -1,0 +1,48 @@
+{
+  "code": "UK0029",
+  "slug": "mjays-cleaning-services",
+  "company_name": "Mjay's Cleaning Services Commercial& Domestics",
+  "city": "Lincoln",
+  "phone": "07518 981450",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "window cleaning"
+  ],
+  "description_en_gb": "Mjay's Cleaning Services Commercial& Domestics offers pressure washing, driveway cleaning, patio cleaning, window cleaning in the Lincoln area.",
+  "rating": 5,
+  "review_count": 5,
+  "facebook_url": "https://www.facebook.com/mJaysCleaningServices",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#0b8277",
+    "accent": "#2dd4bf",
+    "dark": "#101a4d",
+    "tint": "#ebf5f4"
+  },
+  "phone_href": "tel:+447518981450",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      141
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "b69712670c8f3773e4fbbe83af5adc9963750d949b313bffe995fb3a30175038",
+    "hero_desktop": "f7c47c1a1db6035d214301d1e38786662d9deadf9500646f4e39947062dfc65b",
+    "hero_mobile": "2aedf9db89c8c2b4bfe3a8718775babcb10354a4e81d901c9f68b86dbaf2afc6"
+  }
+}
