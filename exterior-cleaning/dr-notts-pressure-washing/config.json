@@ -1,0 +1,52 @@
+{
+  "code": "UK0008",
+  "slug": "dr-notts-pressure-washing",
+  "company_name": "Dr Notts Pressure Washing Service",
+  "city": "Nottingham",
+  "phone": "07745 777050",
+  "address_display": "68 Fenwick Rd, Nottingham, NG8 6FU",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "decking",
+    "graffiti removal"
+  ],
+  "description_en_gb": "Dr Notts Pressure Washing Service offers pressure washing, driveway cleaning, patio cleaning, decking, graffiti removal in the Nottingham area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://facebook.com/dr.notts.pressure.washing",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#b45309",
+    "accent": "#d97706",
+    "dark": "#1c1917",
+    "tint": "#f9f1eb"
+  },
+  "phone_href": "tel:+447745777050",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 52.9791779,
+    "lon": -1.2140732
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      474
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "3323954a3dbecbf3d334b545ea5b6fadf939e14e525c177d9c4b0590e198f5cb",
+    "hero_desktop": "605d72b1464441ad48850bd74f1c2a15fa6b440a15791939cecd850719c6ff29",
+    "hero_mobile": "e194eae50e4855a7db473dca1af5d2be08bcc5a5aff67a0de6e5ba3406f03c37"
+  }
+}

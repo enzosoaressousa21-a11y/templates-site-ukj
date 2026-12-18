@@ -1,0 +1,54 @@
+{
+  "code": "UK0024",
+  "slug": "gph-exterior-cleaning",
+  "company_name": "GPH Exterior Cleaning",
+  "city": "Doncaster",
+  "phone": "07983 769142",
+  "address_display": "53 Willow Avenue, Doncaster, DN8 4ER",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "block paving",
+    "exterior cleaning",
+    "window cleaning",
+    "graffiti removal"
+  ],
+  "description_en_gb": "GPH Exterior Cleaning offers pressure washing, driveway cleaning, patio cleaning, block paving, exterior cleaning, window cleaning, graffiti removal in the Doncaster area.",
+  "rating": 5,
+  "review_count": 2,
+  "facebook_url": "https://www.facebook.com/GPH-exterior-cleaning-services-230535942257660/",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#c2410c",
+    "accent": "#f97316",
+    "dark": "#1c1917",
+    "tint": "#faefeb"
+  },
+  "phone_href": "tel:+447983769142",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.6229651,
+    "lon": -0.9587232
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      250
+    ],
+    "hero_desktop_px": [
+      1600,
+      666
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "af3d3849284bb6f61e5efc428d88360b0704e0bfa3c99a792e6ee7b11f459aa5",
+    "hero_desktop": "de5640ffdf2b076d34c3f52cea3abb6fba323cf15f38b4cee71dc1c4def9957c",
+    "hero_mobile": "9cab0c17bee33782c506a55bb94f61eb2c8ec5fef9710303553295369f73ce64"
+  }
+}

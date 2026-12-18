@@ -1,0 +1,50 @@
+{
+  "code": "UK0004",
+  "slug": "handy-chick-cleaning",
+  "company_name": "Handy Chick Cleaning Services",
+  "city": "Cardiff",
+  "phone": "07745 261485",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "decking",
+    "block paving",
+    "soft wash"
+  ],
+  "description_en_gb": "Handy Chick Cleaning Services offers pressure washing, driveway cleaning, patio cleaning, decking, block paving, soft wash in the Cardiff area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://www.facebook.com/profile.php?id=61556667367842",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#d6336c",
+    "accent": "#f06595",
+    "dark": "#14142e",
+    "tint": "#fbeef3"
+  },
+  "phone_href": "tel:+447745261485",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      133
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "62f2acf3b213ea6807a71a62f95b2fa19519c5a73bac53d7ef818b587999cedc",
+    "hero_desktop": "24dfcbdf2a59bd6f881c70f3e175458c54b607d18355a2dcb89492e3f3963367",
+    "hero_mobile": "0ce63801022745aae4069d507fe70d00fe97c93da6ad4d1043ad1409597be30c"
+  }
+}

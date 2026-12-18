@@ -1,0 +1,51 @@
+{
+  "code": "UK0028",
+  "slug": "dowlings-jet-washing",
+  "company_name": "Dowling's Jet Washing and Garden Maintenance",
+  "city": "Lincoln",
+  "phone": "07403 003460",
+  "address_display": "23 Rudgard Avenue, Cherry Willingham, Lincoln, LN3 4JQ",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "jet washing"
+  ],
+  "description_en_gb": "Dowling's Jet Washing and Garden Maintenance offers pressure washing, driveway cleaning, patio cleaning, jet washing in the Lincoln area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://www.facebook.com/profile.php?id=100093720691327",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#4d7d09",
+    "accent": "#a3e635",
+    "dark": "#262b12",
+    "tint": "#f0f4eb"
+  },
+  "phone_href": "tel:+447403003460",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.24232,
+    "lon": -0.45299
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      148
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "c4a8faf09005fe44747af8578e50a8f07ef6896d1578daa59d5a9672f5aee711",
+    "hero_desktop": "9fd1c0089bc57e8e86b334514fb009f57f7be57d2067d0e3a906ac1e200ef345",
+    "hero_mobile": "9d1256df6430c1818b5bf5365c932db11abc94beb380b9c559a24c9884c56680"
+  }
+}
