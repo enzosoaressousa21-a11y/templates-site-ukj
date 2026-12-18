@@ -23,10 +23,25 @@
     root.setProperty("--e-global-color-accent", theme.accent || theme.primary || "#0011ff");
     document.body.classList.add("plumber-lead-template");
     const hero = byId("fc30b50");
-    if (hero && theme.heroImage) {
-      hero.style.setProperty("--lead-hero-image", `url("${new URL(theme.heroImage, location.href).href}")`, "important");
-      hero.style.setProperty("--lead-hero-mobile", `url("${new URL(theme.heroMobile, location.href).href}")`, "important");
-      hero.style.removeProperty("background-image");
+    if (hero && theme.heroImage && theme.heroMobile) {
+      const desktopUrl = new URL(theme.heroImage, location.href).href;
+      const mobileUrl = new URL(theme.heroMobile, location.href).href;
+      const picture = document.createElement("picture");
+      picture.className = "lead-hero-art";
+      const source = document.createElement("source");
+      source.media = "(max-width: 767px)";
+      source.srcset = mobileUrl;
+      const image = document.createElement("img");
+      image.alt = "";
+      image.fetchPriority = "high";
+      image.addEventListener("error", () => {
+        const fallback = image.currentSrc === mobileUrl ? desktopUrl : mobileUrl;
+        source.remove();
+        image.src = fallback;
+      }, { once: true });
+      image.src = desktopUrl;
+      picture.append(source, image);
+      hero.prepend(picture);
     }
   }
 
@@ -232,27 +247,10 @@
     cta.textContent = data.contact?.button || "Request a free estimate";
   }
 
-  function applyAbout() {
-    const about = data.about || {};
-    setText("h2", about.title, byId("74a9dba"));
-    const desktop = byId("3e23cc1");
-    if (desktop) {
-      const icons = ["⌂", "▦", "⚒", "⌂"];
-      const items = (about.audiences || []).map((item, index) => `<li><span class="lead-about-icon" aria-hidden="true">${icons[index % icons.length]}</span><span>${escapeHtml(item)}</span></li>`).join("");
-      desktop.classList.remove("elementor-hidden-tablet", "elementor-hidden-mobile");
-      desktop.innerHTML = `<div class="lead-about-copy"><h2>${escapeHtml(about.title || "About the local team")}</h2><p class="lead-about-intro">${escapeHtml(about.lead || "")}</p><p class="lead-about-body">${escapeHtml(about.body || "")}</p><h3>Local support around ${escapeHtml(business.city || "the surrounding area")}</h3><ul>${items}</ul><p class="lead-about-close">${escapeHtml(about.closing || "Contact the team directly to discuss the work required.")}</p></div>`;
-    }
-    const originalTitle = byId("74a9dba");
-    if (originalTitle) originalTitle.hidden = true;
-    ["b509445", "9464e0a", "0542347", "ed3bfda", "aa75401"].forEach((id) => {
-      const node = byId(id);
-      if (node) node.hidden = true;
-    });
+  function removeAbout() {
     const section = byId("0b46388");
-    if (section && about.image) {
-      section.style.setProperty("--lead-about-image", `url("${about.image}")`, "important");
-      section.style.removeProperty("background-image");
-    }
+    if (section) section.remove();
+    $$('a[href="#about"]').forEach(link => link.closest("li")?.remove());
   }
 
   function applyReviews() {
@@ -348,7 +346,7 @@
     setText(".elementor-cta__description", contact.text, byId("7fe99bf"));
     const section = byId("cc97a01");
     if (section && data.contactImage) {
-      section.style.setProperty("--lead-contact-image", `url("${data.contactImage}")`, "important");
+      section.style.setProperty("--lead-contact-image", `url("${new URL(data.contactImage, location.href).href}")`, "important");
       section.style.removeProperty("background-image");
     }
   }
@@ -364,12 +362,16 @@
   applyHero();
   applyServices();
   applyReasons();
-  applyAbout();
+  removeAbout();
   applyReviews();
   applyAreas();
   applyFaq();
   makeFaqInteractive();
   applyContact();
   removeOriginalIntegrations();
+  $$(".lead-service-card img").forEach(image => {
+    image.addEventListener("error", () => image.remove(), { once: true });
+    if (image.complete && !image.naturalWidth) image.remove();
+  });
   document.querySelectorAll('a[href^="tel:"]').forEach(link => { if (!business.phoneHref) link.href = "#contact"; });
 })();
