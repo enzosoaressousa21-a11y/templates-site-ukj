@@ -1,7 +1,9 @@
 # Exterior cleaning previews — 487 Digital
 
 Static preview sites for UK exterior-cleaning businesses (UK0002–UK0030),
-built from scratch with plain HTML/CSS/JS. Every page carries
+rebuilt faithful to the Real Washes (UK0001) design: same composition,
+section order and spacing, personalised per business. Plain HTML/CSS/JS,
+no WordPress/Elementor code, nonces or private endpoints. Every page carries
 `noindex, nofollow`; `robots.txt` disallows all crawlers.
 
 ## Structure

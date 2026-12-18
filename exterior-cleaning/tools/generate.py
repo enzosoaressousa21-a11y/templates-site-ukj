@@ -120,129 +120,144 @@ PHONE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>'
 
 SITE_CSS = r"""
-:root{--primary:#0e7a63;--accent:#17c3a5;--dark:#0b2e2a;--tint:#eef6f4;
---ink:#17201e;--muted:#52615d;--line:#e2eae7;--radius:20px;
---shadow:0 18px 45px rgba(10,30,28,.14);--shadow-sm:0 6px 22px rgba(10,30,28,.08)}
+:root{--primary:#f05000;--accent:#ffe0cc;--dark:#1a1a1a;--tint:#fff5ed;--ink:#1e1a17;--muted:#5a5550}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+body{font-family:"Sora","Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;color:var(--ink);background:#f7f5f2;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--primary)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.wrap{width:min(1180px,calc(100% - 40px));margin:0 auto}
 .skip{position:absolute;left:-9999px;top:0;background:var(--dark);color:#fff;padding:10px 16px;z-index:99}
 .skip:focus{left:10px;top:10px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
-/* Header */
-.topbar{background:var(--dark);color:#fff;font-size:.86rem}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:7px;padding-bottom:7px}
-.topbar a{color:#fff;text-decoration:none;font-weight:600}
-header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);
-border-bottom:1px solid var(--line);transition:box-shadow .25s}
-header.site.scrolled{box-shadow:var(--shadow-sm)}
-.header-in{display:flex;align-items:center;gap:28px;padding-top:12px;padding-bottom:12px}
-.logo img{height:58px;width:auto;max-width:250px;object-fit:contain;object-position:left center}
-nav.main{margin-left:auto}
-nav.main ul{display:flex;gap:30px;list-style:none}
-nav.main a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:51px;padding:12px 28px;border-radius:999px;background:linear-gradient(100deg,var(--accent),var(--primary));color:#1a1a1a!important;text-decoration:none;font-size:13px;font-weight:800;letter-spacing:.025em;text-transform:uppercase;text-align:center;box-shadow:0 9px 0 color-mix(in srgb,var(--primary) 65%,#000),0 17px 28px rgba(20,20,20,.17);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:20px;height:20px;flex:none}
+/* Header — white bar, logo left, menu centre, gradient CTA right */
+header.site{position:sticky;top:0;z-index:60;background:#fff}
+.header-in{width:min(1280px,100%);margin:0 auto;padding:20px;display:flex;align-items:center;gap:24px}
+.logo{flex:none}.logo img{height:64px;width:auto;max-width:270px;object-fit:contain;object-position:left center}
+nav.main{margin:0 auto}
+nav.main ul{display:flex;gap:34px;list-style:none}
+nav.main a{color:#00010f;text-decoration:none;font-size:18px;font-weight:600}
 nav.main a:hover{color:var(--primary)}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--primary);color:#fff!important;
-text-decoration:none;font-weight:700;padding:13px 24px;border-radius:999px;border:2px solid var(--primary);
-transition:transform .15s,box-shadow .15s,background .15s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(10,30,28,.22)}
-.btn svg{width:18px;height:18px;flex:none}
-.btn.ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.85);color:#fff!important}
-.btn.ghost:hover{background:rgba(255,255,255,.2)}
-.btn.light{background:#fff;border-color:#fff;color:var(--dark)!important}
-.burger{display:none;margin-left:auto;background:none;border:2px solid var(--line);border-radius:12px;
-width:46px;height:46px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.burger span{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px}
-/* Hero */
-.hero{padding:26px 0 8px}
-.hero-panel{position:relative;border-radius:28px;overflow:hidden;background:var(--dark);box-shadow:var(--shadow)}
-.hero-media{position:absolute;inset:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:74% center}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,22,20,.88) 0%,rgba(6,22,20,.72) 42%,rgba(6,22,20,.18) 72%,rgba(6,22,20,0) 100%)}
-.hero-content{position:relative;z-index:2;max-width:640px;padding:64px 56px 58px;color:#fff}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.14em;
-font-size:.78rem;font-weight:800;color:var(--accent);margin-bottom:16px}
-.eyebrow::before{content:"";width:26px;height:3px;background:var(--accent);border-radius:2px}
-h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.08;letter-spacing:-.02em;font-weight:800}
-.hero-sub{margin:18px 0 22px;font-size:1.12rem;color:rgba(255,255,255,.92);max-width:520px}
-.checks{list-style:none;display:grid;gap:10px;margin-bottom:30px}
-.checks li{display:flex;gap:11px;align-items:flex-start;font-weight:600}
+.header-cta{width:min(290px,90%);flex:none}
+.burger{display:none;margin-left:auto;width:40px;height:40px;align-items:center;justify-content:center;border:0;border-radius:3px;background:var(--primary);color:#fff;cursor:pointer;flex-direction:column;gap:5px}
+.burger span{display:block;width:20px;height:2.5px;background:#fff;border-radius:2px}
+/* Hero — dark framed panel, artwork right, copy left, social rail */
+.hero{padding:0}
+.hero-panel{position:relative;isolation:isolate;overflow:hidden;min-height:760px;margin:0 48px;border:0;border-radius:64px;background:var(--dark);display:flex;align-items:center}
+.hero-media{position:absolute;inset:0;z-index:0;background-image:var(--hero-d);background-size:cover;background-position:center}
+.hero-media img{display:none;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.66) 38%,rgba(10,10,10,.12) 62%,transparent 78%)}
+.hero-content{position:relative;z-index:2;width:50%;max-width:640px;padding:70px 20px 70px 64px;color:#f0f1ff}
+.hero-content h1{font-size:40px;font-weight:600;line-height:1.14;letter-spacing:-.01em}
+.hero-content h1 b{font-size:1.5em;font-weight:700;color:var(--accent)}
+.hero-tagline{margin-top:18px;font-size:19px;font-weight:700;color:#fff}
+.hero-sub{margin-top:10px;font-size:16px;color:rgba(240,241,255,.88);max-width:520px}
+.checks{list-style:none;display:grid;gap:12px;margin:26px 0 8px}
+.checks li{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:16px}
 .checks svg{width:21px;height:21px;flex:none;color:var(--accent);margin-top:2px}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero-note{margin-top:14px;font-size:13px;color:rgba(240,241,255,.72);max-width:500px}
+.hero-ctas{margin-top:26px}
+.hero-ctas .btn{width:min(290px,90%)}
+.social-rail{position:absolute;z-index:3;right:34px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+.social-rail a{display:grid;width:56px;height:56px;place-items:center;border:1px solid rgba(255,255,255,.8);border-radius:50%;color:#fff;text-decoration:none;background:transparent}
+.social-rail svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.8}
 /* Sections */
-section.block{padding:74px 0}
-section.tint{background:var(--tint)}
-.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:var(--primary);margin-bottom:12px}
-h2{font-size:clamp(1.7rem,3.2vw,2.4rem);line-height:1.15;letter-spacing:-.015em;font-weight:800;max-width:760px}
-.lead{color:var(--muted);font-size:1.08rem;max-width:700px;margin-top:14px}
-.grid{display:grid;gap:20px;margin-top:40px}
-.grid.services{grid-template-columns:repeat(auto-fit,minmax(245px,1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;
-box-shadow:var(--shadow-sm);transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.icon-badge{width:56px;height:56px;border-radius:16px;background:var(--tint);color:var(--primary);
-display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.icon-badge svg{width:29px;height:29px}
-.card h3{font-size:1.14rem;margin-bottom:8px}
-.card p{color:var(--muted);font-size:.98rem}
-.grid.reasons{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.reason{position:relative;overflow:hidden}
-.reason .num{font-size:3rem;font-weight:800;line-height:1;color:var(--accent);opacity:.9;margin-bottom:14px}
-/* About */
-.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:start}
-.about-grid p{color:var(--muted);margin-top:16px;font-size:1.05rem}
-.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px;list-style:none}
-.chips li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 15px;font-weight:600;font-size:.9rem}
-.contact-card{background:var(--dark);color:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
-.contact-card h3{font-size:1.2rem;margin-bottom:16px}
-.contact-card p{color:rgba(255,255,255,.88);margin:0 0 12px;font-size:1rem}
-.contact-card .btn{margin-top:10px}
-.socials{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
-.socials a{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);
-border-radius:999px;padding:8px 16px;font-size:.92rem}
-.socials a:hover{border-color:#fff}
-/* Reviews */
-.review-panel{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow-sm);
-padding:44px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
-.review-score{text-align:center;min-width:170px}
-.review-score .big{font-size:3.6rem;font-weight:800;line-height:1;color:var(--dark)}
-.stars{display:flex;gap:3px;justify-content:center;color:#f5a623;margin:12px 0 8px}
-.stars svg{width:24px;height:24px}
-.review-panel .lead{margin-top:8px}
-/* CTA */
-.cta-panel{background:linear-gradient(120deg,var(--dark),var(--primary));color:#fff;border-radius:28px;
-padding:54px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
-.cta-panel h2{color:#fff}
-.cta-panel p{color:rgba(255,255,255,.9);margin-top:10px;max-width:560px}
-/* Local / map */
-.local-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:start}
-.map-frame{border:0;width:100%;height:360px;border-radius:var(--radius);box-shadow:var(--shadow-sm)}
-.map-note{font-size:.85rem;color:var(--muted);margin-top:10px}
-address{font-style:normal;color:var(--muted);margin-top:14px;font-size:1.05rem}
-/* FAQ */
-.faq{max-width:840px;margin-top:38px;display:grid;gap:12px}
-.faq-item{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
-.faq-item button{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:20px 24px;
-font:inherit;font-weight:700;font-size:1.02rem;color:var(--ink);display:flex;justify-content:space-between;gap:16px;align-items:center}
-.faq-item .chev{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--primary);
-display:flex;align-items:center;justify-content:center;transition:transform .2s;font-weight:800}
-.faq-item.open .chev{transform:rotate(45deg)}
-.faq-panel{display:none;padding:0 24px 22px;color:var(--muted)}
+section.block{padding:80px 0}
+.kicker{text-align:center;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:900;color:var(--primary);margin-bottom:12px}
+h2.section-title{max-width:21ch;margin:0 auto;color:#1a1a1a;font-size:clamp(32px,4.1vw,52px);font-weight:780;letter-spacing:-.055em;line-height:1.04;text-align:center}
+.lead{color:var(--muted);font-size:16px;max-width:720px;margin:18px auto 0;text-align:center}
+/* Services — framed photo cards, 3 across */
+.service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.service-card{overflow:hidden;padding:8px 8px 0;border:1px solid color-mix(in srgb,var(--primary) 64%,transparent);border-radius:22px;background:linear-gradient(145deg,var(--accent) 0%,var(--primary) 37%,var(--dark) 100%);box-shadow:0 11px 0 color-mix(in srgb,var(--primary) 72%,#000),0 24px 42px rgba(20,20,20,.18);transform:perspective(900px) rotateX(.8deg) translateY(-2px);transition:transform .2s,box-shadow .2s}
+.service-card:hover{transform:perspective(900px) rotateX(0) translateY(-6px)}
+.service-photo{aspect-ratio:1.45/1;border:1px solid rgba(255,255,255,.84);border-radius:15px 15px 0 0;background-image:var(--hero-d);background-size:230% auto;background-repeat:no-repeat}
+.service-copy{min-height:162px;padding:22px 20px 24px;border-radius:0 0 14px 14px;background:linear-gradient(145deg,#fff 0%,var(--tint) 100%)}
+.service-copy h3{margin:0 0 10px;color:#1e1a17;font-size:22px;font-weight:750;letter-spacing:-.55px;line-height:1.18}
+.service-copy p{margin:0;color:#5a5550;font-size:14px;line-height:1.56}
+.service-call{display:flex;width:fit-content;min-width:260px;margin:38px auto 0}
+/* Reasons — tint panel, 3+2 dimensional cards, overlapping icons */
+section.reasons{background:radial-gradient(circle at 50% 0%,color-mix(in srgb,var(--accent) 55%,transparent),transparent 36%),linear-gradient(180deg,var(--tint) 0%,color-mix(in srgb,var(--accent) 55%,#fff) 100%);padding:76px 32px 70px}
+.reasons-grid{display:grid;width:min(1120px,100%);margin:62px auto 24px;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px}
+.reason-card{position:relative;min-height:230px;grid-column:span 2;padding:56px 28px 30px;border:1px solid color-mix(in srgb,var(--primary) 40%,transparent);border-radius:22px;background:linear-gradient(145deg,#fff 0%,var(--tint) 100%);box-shadow:0 10px 0 color-mix(in srgb,var(--accent) 80%,var(--primary)),0 22px 38px rgba(20,20,20,.13)}
+.reason-card:nth-child(4){grid-column:2/span 2}
+.reason-card:nth-child(5){grid-column:4/span 2}
+.reason-icon{position:absolute;top:-33px;left:50%;display:grid;width:64px;height:64px;place-items:center;border:1px solid rgba(255,255,255,.88);border-radius:19px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 70%,var(--primary)),var(--primary));box-shadow:inset 0 2px 1px rgba(255,255,255,.55),0 7px 0 color-mix(in srgb,var(--primary) 65%,#000),0 14px 24px rgba(20,20,20,.22);transform:translateX(-50%) rotate(-4deg);color:#fff}
+.reason-icon svg{width:32px;height:32px}
+.reason-index{position:absolute;top:17px;right:20px;color:var(--primary);font-size:12px;font-weight:800;letter-spacing:.14em}
+.reason-card h3{margin:0 0 12px;color:#1e1a17;font-size:22px;font-weight:780;letter-spacing:-.035em;line-height:1.15;text-align:center}
+.reason-card p{margin:0;color:#5a5550;font-size:15px;line-height:1.5;text-align:center}
+.reasons-cta{display:flex;width:fit-content;margin:36px auto 0}
+/* About — one photo-and-copy card */
+.about-panel{position:relative;overflow:hidden;width:min(1180px,calc(100% - 80px));min-height:548px;margin:76px auto;border:1px solid color-mix(in srgb,var(--primary) 42%,transparent);border-radius:26px;background:var(--dark);box-shadow:0 18px 46px rgba(20,20,20,.18);display:flex}
+.about-photo{flex:0 0 50%;background-image:var(--hero-d);background-size:cover;background-position:72% center;background-repeat:no-repeat}
+.about-copy{flex:0 0 50%;display:flex;align-items:center;padding:50px 58px;color:#fff}
+.about-copy-inner{max-width:475px;font-size:16px;line-height:1.52}
+.about-eyebrow{display:inline-flex;margin:0 0 16px;padding:7px 11px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);border-radius:999px;color:var(--accent);font-size:11px;font-weight:750;letter-spacing:.12em;line-height:1;text-transform:uppercase}
+.about-copy h2{max-width:11ch;margin:0 0 18px;font-size:clamp(37px,3.3vw,50px);letter-spacing:-.055em;line-height:1.02}
+.about-intro{color:#fff;font-size:19px;font-weight:700;line-height:1.4;margin:0 0 12px}
+.about-copy p{margin:0 0 12px;color:rgba(255,255,255,.92)}
+.about-copy h3{color:var(--accent);font-size:21px;margin:20px 0 10px}
+.about-copy ul{display:flex;flex-direction:column;gap:7px;margin:0 0 16px;padding:0;list-style:none}
+.about-copy li{display:flex;align-items:flex-start;gap:10px}
+.about-copy li::before{content:"✓";flex:0 0 20px;color:var(--accent);font-size:21px;font-weight:700;line-height:1.1;text-align:center}
+.about-close{font-weight:700}
+/* Reviews — dark summary bar */
+.review-panel{max-width:1180px;margin:44px auto 0}
+.review-summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 38px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);border-radius:23px;background:linear-gradient(120deg,var(--dark) 0%,color-mix(in srgb,var(--dark) 82%,var(--primary)) 63%,var(--primary) 130%);box-shadow:0 18px 38px rgba(20,20,20,.18);color:#fff}
+.review-kicker{color:rgba(255,255,255,.8);font-size:14px;font-weight:700;letter-spacing:.035em}
+.review-summary strong{display:flex;align-items:center;gap:16px;margin-top:8px}
+.review-summary strong em{font-size:50px;font-style:normal;font-weight:780;letter-spacing:-.075em;line-height:.95}
+.review-stars{color:#ffca42;font-size:24px;letter-spacing:3px}
+.review-summary small{display:block;margin-top:8px;color:rgba(255,255,255,.76);font-size:14px}
+.review-summary .btn{background:#fff;box-shadow:0 8px 0 rgba(20,20,20,.22);text-transform:none;font-size:14px}
+/* Contact CTA — photo right, copy left, support badge */
+.contact-panel{position:relative;isolation:isolate;overflow:hidden;width:min(1180px,calc(100% - 80px));min-height:430px;margin:78px auto;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);border-radius:26px;background:linear-gradient(104deg,var(--dark) 0%,color-mix(in srgb,var(--dark) 85%,var(--primary)) 58%,color-mix(in srgb,var(--primary) 70%,#000) 100%);box-shadow:0 21px 48px rgba(20,20,20,.16)}
+.contact-photo{position:absolute;z-index:0;inset:0 0 0 auto;width:51%;background-image:var(--hero-d);background-size:cover;background-position:78% center;background-repeat:no-repeat}
+.contact-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,transparent 34%)}
+.contact-copy{position:relative;z-index:1;width:min(590px,62%);padding:70px 64px;color:#fff}
+.contact-eyebrow{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.contact-copy h2{max-width:12ch;font-size:clamp(36px,3.3vw,49px);font-weight:760;letter-spacing:-.055em;line-height:1.04}
+.contact-copy p{max-width:53ch;margin-top:17px;color:rgba(255,255,255,.84);font-size:16px;line-height:1.52}
+.contact-copy .btn{margin-top:28px;min-width:254px}
+.support-badge{position:absolute;z-index:2;right:44px;bottom:42px;width:238px;padding:18px 17px;border-radius:16px;background:linear-gradient(110deg,var(--accent),var(--primary));color:#1a1a1a;font-size:15px;font-weight:750;line-height:1.25;text-align:center;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+/* Local map */
+.local-map{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(360px,1.15fr);overflow:hidden;border:1px solid color-mix(in srgb,var(--primary) 36%,transparent);border-radius:20px;background:#fff;box-shadow:0 15px 34px rgba(20,20,20,.1);margin-top:44px}
+.local-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:42px;background:linear-gradient(145deg,var(--dark),color-mix(in srgb,var(--dark) 80%,var(--primary)));color:#fff}
+.local-eyebrow{margin-bottom:10px;color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.local-copy h2{margin:0 0 14px;font-size:34px;line-height:1.05}
+.local-copy p{margin:0 0 23px;color:rgba(255,255,255,.84);font-size:15px;line-height:1.5}
+.local-copy .btn{text-transform:none;font-size:13px;min-height:44px;padding:11px 17px;box-shadow:none}
+.map-frame{width:100%;height:100%;min-height:330px;border:0;display:block}
+.local-areas{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:9px;padding:20px 26px 24px;border-top:1px solid rgba(20,20,20,.1)}
+.local-areas span{padding:7px 11px;border-radius:999px;background:var(--tint);color:var(--ink);font-size:13px;font-weight:700}
+/* FAQ — gradient underline toggles, active gradient */
+.faq-head{display:flex;align-items:baseline;gap:26px;flex-wrap:wrap}
+.faq-head .faq-word{font-size:clamp(38px,4.5vw,58px);font-weight:800;letter-spacing:-.04em;color:var(--primary)}
+.faq-head h2{font-size:clamp(26px,3vw,38px);font-weight:750;letter-spacing:-.03em}
+.faq{margin-top:34px}
+.faq-item{margin-top:10px;border-bottom:1px solid color-mix(in srgb,var(--primary) 65%,#fff);border-radius:8px 8px 0 0}
+.faq-item button{width:100%;display:flex;justify-content:space-between;gap:16px;align-items:center;text-align:left;background:none;border:0;cursor:pointer;padding:24px;font:inherit;font-size:18px;color:#00010f;border-radius:8px 8px 0 0}
+.faq-item .chev{flex:none;color:var(--primary);font-size:22px;font-weight:700;transition:transform .2s}
+.faq-item.open button{background:linear-gradient(115deg,color-mix(in srgb,var(--primary) 65%,#000),var(--primary));color:#fff;font-weight:600;box-shadow:0 16px 36px color-mix(in srgb,var(--primary) 28%,transparent)}
+.faq-item.open .chev{color:#fff;transform:rotate(45deg)}
+.faq-panel{display:none;padding:30px 50px;color:rgba(9,1,8,.8);font-size:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 6%,#fff),#f5f5ff)}
 .faq-item.open .faq-panel{display:block}
-/* Footer */
-footer.site{background:var(--dark);color:rgba(255,255,255,.88);padding:56px 0 34px;margin-top:0}
-.footer-grid{display:flex;justify-content:space-between;gap:36px;flex-wrap:wrap;align-items:flex-start}
-.footer-logo{background:#fff;border-radius:16px;padding:14px 20px;display:inline-block}
-.footer-logo img{height:54px;width:auto;max-width:240px;object-fit:contain}
-footer.site a{color:#fff}
-.footer-links{list-style:none;display:grid;gap:9px}
-.footer-links a{text-decoration:none;font-weight:600}
-.footer-links a:hover{text-decoration:underline}
-.copyright{border-top:1px solid rgba(255,255,255,.18);margin-top:38px;padding-top:22px;font-size:.9rem;color:rgba(255,255,255,.75)}
+/* Footer — centred logo, contact row, social pill, legal */
+footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:1px solid rgba(20,20,20,.08)}
+.footer-logo img{height:78px;width:auto;max-width:300px;object-fit:contain;margin:0 auto}
+.footer-copy{margin-top:20px;font-size:15px;color:var(--ink)}
+.footer-contacts{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;font-size:15px}
+.footer-contacts a{color:var(--ink);text-decoration:none;font-weight:600}
+.footer-contacts a:hover{color:var(--primary)}
+.footer-contacts .sep{color:color-mix(in srgb,var(--primary) 55%,#fff)}
+.footer-social{display:inline-flex;min-width:234px;margin:28px auto 6px;padding:13px 17px;align-items:center;justify-content:center;gap:10px;border:1px solid color-mix(in srgb,var(--primary) 65%,transparent);border-radius:14px;background:#fff;color:#1e1a17!important;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 10px 24px rgba(20,20,20,.1)}
+.footer-social svg{width:22px;height:22px;fill:none;stroke:var(--primary);stroke-width:1.9}
+.footer-legal{margin-top:22px;display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
+.footer-legal a{color:var(--ink);font-size:14px}
+.footer-bar{height:6px;margin:36px -20px -40px;background:linear-gradient(90deg,var(--accent),var(--primary))}
 /* Legal / listing */
 .legal{max-width:820px;padding:60px 22px 80px}
 .legal h1{font-size:2.2rem;margin-bottom:18px}
@@ -250,30 +265,69 @@ footer.site a{color:#fff}
 .legal p{color:var(--muted);margin-bottom:12px}
 .listing{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:36px}
 .listing a{text-decoration:none;color:var(--ink)}
-/* Mobile */
+.card{background:#fff;border:1px solid rgba(20,20,20,.1);border-radius:18px;padding:24px;box-shadow:0 11px 27px rgba(20,20,20,.07)}
+@media (max-width:1100px){.header-cta{display:none}nav.main{margin-left:auto}}
 @media (max-width:900px){
-  nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;
-  border-bottom:1px solid var(--line);box-shadow:var(--shadow-sm);padding:10px 22px 20px}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column;gap:4px}
-  nav.main a{display:block;padding:12px 4px;font-size:1.05rem}
-  .burger{display:flex}
-  .header-cta{display:none}
-  .about-grid,.local-grid{grid-template-columns:1fr}
+ .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .reasons-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px}
+ .reason-card,.reason-card:nth-child(4),.reason-card:nth-child(5){grid-column:auto}
+ .local-map{grid-template-columns:1fr}
+ .hero-panel{margin:0 20px;border-radius:40px}
+ .hero-content{width:62%;padding-left:40px}
+ .social-rail{display:none}
 }
-@media (max-width:760px){
-  .topbar .place{display:none}
-  .logo img{height:48px;max-width:200px}
-  .hero{padding-top:14px}
-  .hero-panel{display:flex;flex-direction:column}
-  .hero-content{order:1;padding:38px 26px 30px;background:linear-gradient(160deg,var(--dark),#0a1f1d)}
-  .hero-shade{display:none}
-  .hero-media{order:2;position:relative;height:330px;flex:none}
-  .hero-media img{object-position:center 22%}
-  .hero-ctas .btn{flex:1;justify-content:center}
-  section.block{padding:52px 0}
-  .cta-panel,.review-panel{padding:34px 26px}
-  .map-frame{height:300px}
+@media (max-width:767px){
+ .header-in{padding:14px 16px}
+ .logo img{height:48px;max-width:200px}
+ nav.main{display:none;position:absolute;top:calc(100% + 8px);right:16px;width:min(320px,calc(100vw - 32px));padding:6px;border:1px solid rgba(20,20,20,.14);border-radius:8px;background:#fff;box-shadow:0 18px 40px rgba(20,20,20,.18);z-index:200}
+ nav.main.open{display:block}
+ nav.main ul{flex-direction:column;gap:0}
+ nav.main a{display:block;padding:12px 14px;font-size:15px;border-radius:5px}
+ .burger{display:flex}
+ .hero-panel{width:calc(100% - 24px);min-height:0;margin:0 auto 28px;border-radius:14px;display:flex;flex-direction:column;background:var(--dark)}
+ .hero-media{position:relative;height:300px;order:2;flex:none;background:none}
+ .hero-media img{display:block}
+ .hero-media img{object-position:center 18%}
+ .hero-shade{display:none}
+ .hero-content{order:1;width:100%;max-width:none;padding:26px 20px 24px;text-align:center}
+ .hero-content h1{max-width:11.5ch;margin:0 auto;font-size:clamp(27px,7.7vw,31px);font-weight:650;line-height:1.04;letter-spacing:-.7px;text-wrap:balance}
+ .hero-tagline{font-size:15px}
+ .hero-sub{font-size:13px;margin-left:auto;margin-right:auto}
+ .checks{gap:8px;margin:18px 0 4px}
+ .checks li{justify-content:center;text-align:center;font-size:12px;line-height:1.38}
+ .hero-note{margin-left:auto;margin-right:auto;font-size:11px}
+ .hero-ctas .btn{width:min(230px,80%);min-height:48px;font-size:12px}
+ section.block{padding:52px 0}
+ .service-grid{grid-template-columns:1fr;gap:16px;margin-top:30px}
+ .service-card{padding:6px 6px 0;border-radius:18px;transform:none}
+ .service-photo{aspect-ratio:1.55/1;border-radius:13px 13px 0 0}
+ .service-copy{min-height:0;padding:20px 18px 22px}
+ .about-panel{width:calc(100% - 24px);min-height:0;margin:36px auto 0;border-radius:14px;flex-direction:column}
+ .about-photo{flex:none;height:240px;background-position:center 20%}
+ .about-copy{flex:none;padding:28px 22px 30px;text-align:center}
+ .about-copy-inner{margin:0 auto}
+ .about-copy h2{max-width:12ch;margin:0 auto 12px;font-size:27px}
+ .about-intro,.about-copy p{max-width:30ch;margin-left:auto;margin-right:auto;font-size:13px}
+ .about-copy h3{font-size:18px}
+ .about-copy ul{width:min(100%,290px);margin:0 auto 18px;text-align:left}
+ .about-copy li{font-size:13px}
+ section.reasons{padding:60px 14px 56px}
+ .reasons-grid{grid-template-columns:1fr;margin-top:52px;gap:22px}
+ .reason-card{min-height:0;padding:51px 23px 26px}
+ .review-summary{flex-direction:column;align-items:flex-start;padding:27px 23px}
+ .review-summary .btn{width:100%}
+ .contact-panel{width:calc(100% - 24px);min-height:0;margin:40px auto 0;border-radius:14px}
+ .contact-photo{position:relative;width:100%;height:250px}
+ .contact-copy{width:100%;padding:42px 22px 28px;text-align:center}
+ .contact-copy h2{max-width:15ch;margin:0 auto;font-size:27px}
+ .contact-copy p{max-width:31ch;margin-left:auto;margin-right:auto;font-size:14px}
+ .support-badge{position:relative;right:auto;bottom:auto;display:block;width:calc(100% - 36px);margin:0 auto 24px}
+ .local-copy{padding:30px 24px}
+ .local-copy h2{font-size:29px}
+ .map-frame{min-height:270px}
+ .faq-item button{padding:20px;font-size:16px}
+ .faq-panel{padding:20px;font-size:14px}
+ .footer-legal a{display:inline-flex;min-height:44px;padding:10px 18px;align-items:center;border:1px solid color-mix(in srgb,var(--primary) 62%,transparent);border-radius:12px;text-decoration:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 """
@@ -468,14 +522,12 @@ def faq_for(c):
 
 def hero_title(c):
     s = c["services"]
-    city = c["city"]
-    if "pressure washing" in s and len(s) > 1:
-        return "Pressure washing &amp; exterior cleaning in %s" % esc(city)
+    city = esc(c["city"])
     if "pressure washing" in s:
-        return "Pressure washing in %s" % esc(city)
+        return "<b>Pressure washing</b> that makes your property shine in %s." % city
     if "jet washing" in s:
-        return "Jet washing &amp; exterior cleaning in %s" % esc(city)
-    return "Exterior cleaning in %s" % esc(city)
+        return "<b>Jet washing</b> that makes your property shine in %s." % city
+    return "<b>Exterior cleaning</b> that makes your property shine in %s." % city
 
 # ---------------------------------------------------------------- page
 def render_company(c, assets, geo):
@@ -484,8 +536,10 @@ def render_company(c, assets, geo):
     services = c["services"]
     has_reviews = bool(c.get("rating")) and (c.get("review_count") or 0) > 0
     pal = c["palette"]
-    style_vars = ("--primary:%s;--accent:%s;--dark:%s;--tint:%s"
-                  % (pal["primary"], pal["accent"], pal["dark"], pal["tint"]))
+    # accent for gradients/badges: light tint of primary (template accent is pale)
+    accent_light = tint_of(pal["primary"], 0.78)
+    style_vars = ("--primary:%s;--accent:%s;--dark:%s;--tint:%s;--hero-d:url(%s)"
+                  % (pal["primary"], accent_light, pal["dark"], pal["tint"], assets["hero_d"]))
 
     nav = [("#about", "About"), ("#services", "Services")]
     if has_reviews:
@@ -493,84 +547,111 @@ def render_company(c, assets, geo):
     nav.append(("#contact", "Contact"))
     nav_html = "".join('<li><a href="%s">%s</a></li>' % (h, t) for h, t in nav)
 
-    svc_names = [s for s in services]
+    svc_join = join_en(services[:3])
     check_items = [
-        "Services include %s" % esc(join_en(svc_names[:3])),
+        "Services include %s" % esc(svc_join),
         "Based in the %s area — local and direct" % esc(city),
         "Call %s for a free quote" % esc(phone),
     ]
     checks = "".join("<li>%s<span>%s</span></li>" % (CHECK, t) for t in check_items)
 
+    positions = ["72% 18%", "96% 84%", "88% 96%", "58% 88%", "100% 30%", "66% 40%"]
     cards = []
-    for s in services:
-        icon = ICONS.get(s, ICONS["_default"])
+    for i, s in enumerate(services):
         cards.append(
-            '<article class="card"><div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" '
-            'stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" '
-            'aria-hidden="true">%s</svg></div><h3>%s</h3><p>%s</p></article>'
-            % (icon, esc(title_service(s)), esc(SERVICE_COPY.get(s, "Ask us about %s in the %s area." % (s, city)))))
+            '<article class="service-card"><div class="service-photo" role="img" '
+            'aria-label="%s by %s" style="background-position:%s"></div>'
+            '<div class="service-copy"><h3>%s</h3><p>%s</p></div></article>'
+            % (esc(title_service(s)), esc(name), positions[i % len(positions)],
+               esc(title_service(s)),
+               esc(SERVICE_COPY.get(s, "Ask us about %s in the %s area." % (s, city)))))
     service_cards = "\n          ".join(cards)
 
+    reason_icons = [
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>',
+    ]
     reason_cards = "\n          ".join(
-        '<article class="card reason"><div class="num">%d</div><h3>%s</h3><p>%s</p></article>'
-        % (i + 1, esc(t), esc(b)) for i, (t, b) in enumerate(reasons_for(c)))
+        '<article class="reason-card"><div class="reason-icon">%s</div>'
+        '<span class="reason-index">0%d</span><h3>%s</h3><p>%s</p></article>'
+        % (reason_icons[i % len(reason_icons)], i + 1, esc(t), esc(b))
+        for i, (t, b) in enumerate(reasons_for(c)))
 
-    chips = "".join("<li>%s</li>" % esc(title_service(s)) for s in services)
-    socials = ""
-    soc = [("Facebook", c.get("facebook_url")), ("Instagram", c.get("instagram_url"))]
-    if any(u for _, u in soc):
-        socials = '<div class="socials">%s</div>' % "".join(
-            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (esc(u), n)
-            for n, u in soc if u)
+    audiences = "".join("<li>%s</li>" % esc(title_service(s)) for s in services[:4])
     address = c.get("address_display")
-    addr_html = "<p>%s</p>" % esc(address) if address else "<p>%s area</p>" % esc(city)
+    soc = [("Facebook", c.get("facebook_url")), ("Instagram", c.get("instagram_url"))]
+    social_rail = ""
+    rail = []
+    if c.get("instagram_url"):
+        rail.append('<a href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s on Instagram">'
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/>'
+                    '<circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></a>'
+                    % (esc(c["instagram_url"]), esc(name)))
+    if c.get("facebook_url"):
+        rail.append('<a href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s on Facebook">'
+                    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3v4h-3c-.6 0-1 .4-1 1v3h4l-.6 4H14v6h-4v-6H7v-4h3V9c0-2.8 2.2-5 5-5z" fill="#fff" stroke="none"/></svg></a>'
+                    % (esc(c["facebook_url"]), esc(name)))
+    rail.append('<a href="%s" aria-label="Call %s">'
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>'
+                % (href, esc(name)))
+    social_rail = '<div class="social-rail">%s</div>' % "".join(rail)
 
     reviews_html = ""
     if has_reviews:
         rating = float(c["rating"])
-        rating_txt = ("%.1f" % rating).rstrip("0").rstrip(".") if rating % 1 else "%.1f" % rating
+        rating_txt = "%.1f" % rating
         n = int(c["review_count"])
         reviews_html = """
-    <section class="block" id="reviews">
-      <div class="wrap">
-        <p class="kicker">Reviews</p>
-        <h2>What customers say</h2>
-        <div class="review-panel" style="margin-top:36px">
-          <div class="review-score">
-            <div class="big">%s</div>
-            <div class="stars" aria-hidden="true">%s</div>
-            <p><strong>Customer rating</strong></p>
-          </div>
+  <section class="block" id="reviews" style="padding-bottom:20px">
+    <div class="wrap">
+      <p class="kicker">Reviews</p>
+      <h2 class="section-title">Trusted by customers across %(city)s</h2>
+      <div class="review-panel">
+        <div class="review-summary">
           <div>
-            <h3 style="font-size:1.35rem">Rated %s from %d %s</h3>
-            <p class="lead">%s holds a customer rating of %s, based on %d %s. To discuss your own job, call <a href="%s">%s</a>.</p>
+            <span class="review-kicker">Customer rating</span>
+            <strong><em>%(rating)s</em><span aria-hidden="true">★★★★★</span></strong>
+            <small>Based on %(n)d %(word)s</small>
           </div>
+          <a class="btn" href="%(href)s">Call %(phone)s</a>
         </div>
       </div>
-    </section>""" % (rating_txt, STAR * 5, rating_txt, n,
-                     "review" if n == 1 else "reviews", esc(name), rating_txt, n,
-                     "review" if n == 1 else "reviews", href, esc(phone))
+    </div>
+  </section>""" % {"city": esc(city), "rating": rating_txt, "n": n,
+                     "word": "review" if n == 1 else "reviews",
+                     "href": href, "phone": esc(phone)}
 
-    # Bloco local + mapa (embed OSM somente com endereco exibivel geocodificado)
     maps_query = urllib.parse.quote_plus(address or ("%s, %s" % (name, city)))
     maps_link = "https://www.google.com/maps/search/?api=1&query=" + maps_query
     if address and geo:
-        map_html = ('<div><iframe class="map-frame" title="Map showing the %s area" loading="lazy" '
-                    'src="%s"></iframe><p class="map-note">Map © OpenStreetMap contributors. '
-                    '<a href="%s" target="_blank" rel="noopener noreferrer">View on Google Maps</a></p></div>'
-                    % (esc(city), esc(osm_embed(geo["lat"], geo["lon"])), maps_link))
+        map_html = ('<iframe class="map-frame" title="Map showing the %s area" loading="lazy" '
+                    'src="%s"></iframe>' % (esc(city), esc(osm_embed(geo["lat"], geo["lon"]))))
     else:
-        map_html = ('<div class="card"><h3>Finding us</h3><p>%s covers the %s area. '
-                    'Call <a href="%s">%s</a> to check coverage for your address.</p>'
-                    '<p style="margin-top:14px"><a class="btn" href="%s" target="_blank" '
-                    'rel="noopener noreferrer">View on Google Maps</a></p></div>'
-                    % (esc(name), esc(city), href, esc(phone), maps_link))
+        map_html = ('<div class="map-frame" style="display:grid;place-items:center;background:var(--tint);'
+                    'padding:32px;text-align:center"><p>%s covers the %s area.<br>'
+                    'Call <a href="%s">%s</a> to check coverage for your address.</p></div>'
+                    % (esc(name), esc(city), href, esc(phone)))
+    areas_chips = '<div class="local-areas"><span>%s</span><span>Nearby areas</span></div>' % esc(city)
 
     faq_html = "\n          ".join(
         '<div class="faq-item"><button type="button" aria-expanded="false">%s'
         '<span class="chev" aria-hidden="true">+</span></button>'
         '<div class="faq-panel"><p>%s</p></div></div>' % (esc(q), esc(a))
         for q, a in faq_for(c))
+
+    footer_social = ""
+    if c.get("instagram_url"):
+        handle = "@" + c["instagram_url"].rstrip("/").split("/")[-1]
+        footer_social = ('<a class="footer-social" href="%s" target="_blank" rel="noopener noreferrer">'
+                         '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/>'
+                         '<circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>'
+                         'Instagram <strong>%s</strong></a>' % (esc(c["instagram_url"]), esc(handle)))
+    elif c.get("facebook_url"):
+        footer_social = ('<a class="footer-social" href="%s" target="_blank" rel="noopener noreferrer">'
+                         'Facebook <strong>%s</strong></a>' % (esc(c["facebook_url"]), esc(name)))
 
     year = date.today().year
     return """<!DOCTYPE html>
@@ -582,114 +663,113 @@ def render_company(c, assets, geo):
 <link rel="icon" href="data:,">
 <title>%(name)s — Exterior Cleaning in %(city)s</title>
 <meta name="description" content="%(desc)s">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_shared/site.css">
 <style>:root{%(vars)s}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap">
-  <span class="place">Exterior cleaning in %(city)s</span>
-  <span>Call us: <a href="%(href)s">%(phone)s</a></span>
-</div></div>
 <header class="site">
-  <div class="wrap header-in">
+  <div class="header-in">
     <a class="logo" href="#top" aria-label="%(name)s — home"><img src="%(logo)s" alt="%(name)s logo"></a>
-    <button class="burger" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="main" aria-label="Main menu"><ul>%(nav)s</ul></nav>
-    <a class="btn header-cta" href="%(href)s">%(phone_icon)sRequest a free quote</a>
+    <a class="btn header-cta" href="%(href)s">Request a free estimate</a>
+    <button class="burger" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 <main id="main">
-  <div class="wrap hero" id="top">
+  <div class="hero" id="top">
     <div class="hero-panel">
       <div class="hero-media">
         <picture>
-          <source media="(max-width: 760px)" srcset="%(hero_m)s">
-          <img src="%(hero_d)s" alt="Exterior cleaning work by %(name)s in %(city)s" fetchpriority="high">
+          <img src="%(hero_m)s" alt="Exterior cleaning work by %(name)s in %(city)s" fetchpriority="high">
         </picture>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content">
-        <p class="eyebrow">%(city)s · Exterior cleaning</p>
         <h1>%(h1)s</h1>
-        <p class="hero-sub">%(name)s offers %(services_join)s across the %(city)s area. Call for a free, no-obligation quote.</p>
+        <p class="hero-tagline">%(tagline)s</p>
+        <p class="hero-sub">%(name)s provides professional exterior cleaning for homes and businesses across %(city)s.</p>
         <ul class="checks">%(checks)s</ul>
-        <div class="hero-ctas">
-          <a class="btn" href="%(href)s">%(phone_icon)sCall %(phone)s</a>
-          <a class="btn ghost" href="#services">View services</a>
-        </div>
+        <p class="hero-note">Call for a free, no-obligation quote — a quick conversation is often enough to clarify the job and the right next step.</p>
+        <div class="hero-ctas"><a class="btn" href="%(href)s">%(phone_icon)sRequest a free estimate</a></div>
       </div>
+      %(social_rail)s
     </div>
   </div>
 
   <section class="block" id="services">
     <div class="wrap">
       <p class="kicker">Our services</p>
-      <h2>Exterior cleaning services in %(city)s</h2>
-      <p class="lead">%(name)s offers the following services in the %(city)s area. Call <a href="%(href)s">%(phone)s</a> to discuss what you need.</p>
-      <div class="grid services">
+      <h2 class="section-title">We clean it all. Thoroughly and properly</h2>
+      <p class="lead">From a tired driveway to mossy paths, %(name)s can assess the surface and recommend the right treatment. Exterior cleaning services: %(services_join)s.</p>
+      <div class="service-grid">
           %(service_cards)s
       </div>
+      <a class="btn service-call" href="%(href)s">Request a free estimate</a>
     </div>
   </section>
 
-  <section class="block tint">
-    <div class="wrap">
-      <p class="kicker">Why choose us</p>
-      <h2>What makes %(name)s different?</h2>
-      <div class="grid reasons">
+  <section class="reasons">
+    <p class="kicker">Why choose us</p>
+    <h2 class="section-title">What makes %(name)s different?</h2>
+    <div class="reasons-grid">
           %(reason_cards)s
-      </div>
     </div>
+    <a class="btn reasons-cta" href="%(href)s">Request a free estimate</a>
   </section>
 
-  <section class="block" id="about">
-    <div class="wrap about-grid">
-      <div>
-        <p class="kicker">About us</p>
-        <h2>About %(name)s</h2>
-        <p>%(desc)s</p>
-        <p>Based in the %(city)s area, %(name)s focuses on the services listed on this page. If you would like to talk through a job — a driveway, patio, decking or another exterior surface — call <a href="%(href)s">%(phone)s</a> and ask for a free quote.</p>
-        <ul class="chips">%(chips)s</ul>
-      </div>
-      <aside class="contact-card">
-        <h3>Contact %(name)s</h3>
-        %(addr)s
-        <p>Phone: <a href="%(href)s" style="color:#fff;font-weight:700">%(phone)s</a></p>
-        <a class="btn light" href="%(href)s">%(phone_icon)sRequest a free quote</a>
-        %(socials)s
-      </aside>
+  <section id="about">
+    <div class="about-panel">
+      <div class="about-photo" role="img" aria-label="Exterior cleaning work by %(name)s"></div>
+      <div class="about-copy"><div class="about-copy-inner">
+        <span class="about-eyebrow">Local team · %(city)s</span>
+        <h2>A local team who cares</h2>
+        <p class="about-intro">%(name)s provides professional exterior cleaning across %(city)s.</p>
+        <p>Share the surface you want cleaned and your address with the team so they can confirm the appropriate next step and current availability.</p>
+        <h3>What we clean</h3>
+        <ul>%(audiences)s</ul>
+        <p class="about-close">Call <a href="%(href)s" style="color:#fff">%(phone)s</a> to talk through your job.</p>
+      </div></div>
     </div>
   </section>
 %(reviews)s
-  <section class="block" id="contact" style="padding-top:0">
+  <section id="contact">
+    <div class="contact-panel">
+      <div class="contact-photo" aria-hidden="true"></div>
+      <div class="contact-copy">
+        <p class="contact-eyebrow">Need exterior cleaning help?</p>
+        <h2>Don’t wait for things to get worse!</h2>
+        <p>Call us with your address and a short description of the surface. A quick conversation is often enough to clarify the issue and the right next step.</p>
+        <a class="btn" href="%(href)s">Request a free estimate</a>
+      </div>
+      <a class="support-badge" href="%(href)s">Need help with your exterior cleaning?<br>Call %(phone)s</a>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:20px">
     <div class="wrap">
-      <div class="cta-panel">
-        <div>
-          <h2>Ready for a cleaner exterior?</h2>
-          <p>Call %(name)s on %(phone)s for a free, no-obligation quote for work in the %(city)s area.</p>
+      <p class="kicker">Covered areas</p>
+      <h2 class="section-title">%(city)s &amp; nearby areas</h2>
+      <div class="local-map">
+        <div class="local-copy">
+          <span class="local-eyebrow">Local to</span>
+          <h2>%(city)s &amp; nearby areas</h2>
+          <p>%(name)s is based in the %(city)s area and takes on exterior cleaning work locally. Call %(phone)s to check whether your address is covered.</p>
+          %(address_block)s
+          <a class="btn" href="%(maps)s" target="_blank" rel="noopener noreferrer">Get directions</a>
         </div>
-        <a class="btn light" href="%(href)s">%(phone_icon)sCall %(phone)s</a>
+        %(map)s
+        %(areas)s
       </div>
     </div>
   </section>
 
-  <section class="block tint">
-    <div class="wrap local-grid">
-      <div>
-        <p class="kicker">Where we work</p>
-        <h2>%(city)s &amp; nearby areas</h2>
-        <p class="lead">%(name)s is based in the %(city)s area and takes on exterior cleaning work locally. Call <a href="%(href)s">%(phone)s</a> to check whether your address is covered.</p>
-        %(address_block)s
-      </div>
-      %(map)s
-    </div>
-  </section>
-
-  <section class="block">
+  <section class="block" style="padding-top:20px">
     <div class="wrap">
-      <p class="kicker">Questions</p>
-      <h2>Frequently asked questions</h2>
+      <div class="faq-head"><span class="faq-word">Faq</span><h2>Frequently Asked Questions</h2></div>
       <div class="faq">
           %(faq)s
       </div>
@@ -697,27 +777,20 @@ def render_company(c, assets, geo):
   </section>
 </main>
 <footer class="site">
-  <div class="wrap">
-    <div class="footer-grid">
-      <div>
-        <span class="footer-logo"><img src="%(logo)s" alt="%(name)s logo"></span>
-        <p style="margin-top:18px;max-width:340px">%(name)s — exterior cleaning in the %(city)s area.</p>
-      </div>
-      <ul class="footer-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        %(reviews_link)s
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <ul class="footer-links">
-        <li><a href="%(href)s">%(phone)s</a></li>
-        %(social_links)s
-        <li><a href="../privacy.html">Privacy Policy</a></li>
-        <li><a href="../terms.html">Terms of Use</a></li>
-      </ul>
-    </div>
-    <p class="copyright">© <span data-year>%(year)d</span> %(name)s, %(city)s. All rights reserved.</p>
+  <span class="footer-logo"><img src="%(logo)s" alt="%(name)s logo"></span>
+  <p class="footer-copy">Copyright © <span data-year>%(year)d</span> | %(name)s, %(city)s</p>
+  <div class="footer-contacts">
+    <span>%(city)s</span><span class="sep">|</span>
+    <a href="%(href)s">%(phone)s</a><span class="sep">|</span>
+    <a href="%(href)s">Contact the team</a>
+    %(social_contact)s
   </div>
+  %(footer_social)s
+  <div class="footer-legal">
+    <a href="../privacy.html">Privacy Policy</a>
+    <a href="../terms.html">Terms of Use</a>
+  </div>
+  <div class="footer-bar"></div>
 </footer>
 <script src="../_shared/site.js" defer></script>
 </body>
@@ -727,15 +800,17 @@ def render_company(c, assets, geo):
         "desc": esc(c["description_en_gb"]), "vars": style_vars,
         "logo": assets["logo"], "hero_d": assets["hero_d"], "hero_m": assets["hero_m"],
         "nav": nav_html, "h1": hero_title(c),
+        "tagline": esc("%s — cleaned properly by a local team." % title_service(services[0]) if services else "Cleaned properly by a local team."),
         "services_join": esc(join_en(services)), "checks": checks,
         "service_cards": service_cards, "reason_cards": reason_cards,
-        "chips": chips, "addr": addr_html, "socials": socials,
-        "reviews": reviews_html, "map": map_html, "faq": faq_html,
+        "audiences": audiences, "social_rail": social_rail,
+        "reviews": reviews_html, "map": map_html, "maps": maps_link,
+        "areas": areas_chips, "faq": faq_html,
         "phone_icon": PHONE_ICON, "year": year,
-        "address_block": ("<address>%s</address>" % esc(address)) if address else "",
-        "reviews_link": '<li><a href="#reviews">Reviews</a></li>' if has_reviews else "",
-        "social_links": "".join(
-            '<li><a href="%s" target="_blank" rel="noopener noreferrer">%s</a></li>' % (esc(u), n)
+        "address_block": ("<p>%s</p>" % esc(address)) if address else "",
+        "footer_social": footer_social,
+        "social_contact": "".join(
+            '<span class="sep">|</span><a href="%s" target="_blank" rel="noopener noreferrer">%s</a>' % (esc(u), n)
             for n, u in soc if u),
     }
 
@@ -805,7 +880,9 @@ and that business.</p>
 README = """# Exterior cleaning previews — 487 Digital
 
 Static preview sites for UK exterior-cleaning businesses (UK0002–UK0030),
-built from scratch with plain HTML/CSS/JS. Every page carries
+rebuilt faithful to the Real Washes (UK0001) design: same composition,
+section order and spacing, personalised per business. Plain HTML/CSS/JS,
+no WordPress/Elementor code, nonces or private endpoints. Every page carries
 `noindex, nofollow`; `robots.txt` disallows all crawlers.
 
 ## Structure
@@ -1016,7 +1093,7 @@ def write_report(rows):
     lines = [
         "# Relatório de build — 29 prévias UK0002–UK0030 (487 Digital)",
         "",
-        "Gerado em %s por `build/tools/generate.py` (código próprio, sem reutilizar o template)." % date.today().isoformat(),
+        "Gerado em %s por `build/tools/generate.py` — design refeito fiel ao Real Washes (UK0001): mesma composição/ordem de seções, código limpo e estático, sem WordPress/Elementor/nonces." % date.today().isoformat(),
         "Logo e heros embutidos como data URI WebP otimizados em cada `index.html`",
         "(conector GitHub só aceita texto UTF-8). CSS/JS compartilhados em",
         "`exterior-cleaning/_shared/`. Tudo com `noindex, nofollow` + `robots.txt`.",
