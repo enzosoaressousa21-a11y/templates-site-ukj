@@ -1,0 +1,51 @@
+{
+  "code": "UK0002",
+  "slug": "freshstart-jetwashing",
+  "company_name": "Freshstart Jetwashing Ltd",
+  "city": "Macclesfield",
+  "phone": "07379 213061",
+  "address_display": "21 Kenilworth Close, MACCLESFIELD, Cheshire, SK11 8PF",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "decking"
+  ],
+  "description_en_gb": "Freshstart Jetwashing Ltd offers pressure washing, driveway cleaning, patio cleaning, decking in the Macclesfield area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://facebook.com/freshstartjetwasing",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#0a7a65",
+    "accent": "#17c3a5",
+    "dark": "#0b2e2a",
+    "tint": "#ebf4f2"
+  },
+  "phone_href": "tel:+447379213061",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.2513697,
+    "lon": -2.154096
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      165
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "494750d7f25d2c84cbe58baf1baa26fa8f690747b8559b83401cf6cfb2288f76",
+    "hero_desktop": "6efd318520555d60ab69a9b6a3c389e64f916afa17fea28ac8451ca602cf1963",
+    "hero_mobile": "cc8ce972c22d92a5273e27aae024645fc50695d171df3f4626841b6e61ee4dd6"
+  }
+}
