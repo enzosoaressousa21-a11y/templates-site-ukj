@@ -49,32 +49,32 @@ window.LEAD_DATA = {
     {
       "title": "Drain Cleaning",
       "text": "Professional drain cleaning for slow-running waste pipes, helping to clear build-up before it turns into a blockage.",
-      "image": "images/foto5-1024x683.jpg.webp"
+      "image": "images/services-drain/service-05-drain-unclogging.webp"
     },
     {
       "title": "Drain Unblocking",
       "text": "Targeted clearance for blocked internal or external drains, with the cause assessed before the work starts.",
-      "image": "images/foto1-1-1024x683.jpg.webp"
+      "image": "images/services-drain/drain-unblocking.webp"
     },
     {
       "title": "Toilet Unblocking",
       "text": "Safe, practical help for a blocked toilet, restoring normal use while keeping disruption to a minimum.",
-      "image": "images/foto3-1-1024x683.jpg.webp"
+      "image": "images/services-drain/toilet-unblocking.webp"
     },
     {
       "title": "Drain Jetting",
       "text": "High-pressure drain jetting to break through stubborn debris and help clean longer runs of pipework.",
-      "image": "images/foto2-1-1024x683.jpg.webp"
+      "image": "images/services-drain/drain-jetting.webp"
     },
     {
       "title": "Bath & Sink Unblocking",
       "text": "Clearance for blocked baths and sinks caused by hair, soap residue or everyday debris in the waste pipe.",
-      "image": "images/foto4-1.jpg.webp"
+      "image": "images/services-drain/bath-sink-unblocking.webp"
     },
     {
       "title": "Emergency Drain Call Out",
       "text": "For an urgent drainage problem, call the team directly so they can confirm availability and the appropriate response.",
-      "image": "images/foto5-1024x683.jpg.webp"
+      "image": "images/services-drain/emergency-drain-callout.webp"
     }
   ],
   "reasons": [
