@@ -1,0 +1,52 @@
+{
+  "code": "UK0025",
+  "slug": "south-east-pressure-washing",
+  "company_name": "South East Pressure Washing",
+  "city": "Ashford",
+  "phone": "07379 840522",
+  "address_display": "The Cottage Ashford Rd, Bethersden, Ashford, TN26 3BD",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "decking",
+    "block paving",
+    "graffiti removal"
+  ],
+  "description_en_gb": "South East Pressure Washing offers pressure washing, driveway cleaning, decking, block paving, graffiti removal in the Ashford area.",
+  "rating": 5,
+  "review_count": 1,
+  "facebook_url": "https://www.facebook.com/profile.php?id=100090821258214",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#c2410c",
+    "accent": "#fb923c",
+    "dark": "#102a43",
+    "tint": "#faefeb"
+  },
+  "phone_href": "tel:+447379840522",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 51.1225839,
+    "lon": 0.776237
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      144
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "d37289f0291c52775952714a1cec640c3e4e9b04f0956ff4e7b41fb781ffef5f",
+    "hero_desktop": "f4c5102a10785fa85784452c3d7cde256c62b77a4aa85e9a3074e0f195174f3c",
+    "hero_mobile": "e80606e3ca312c434ff9f1db9debd01dd8346b4950e57b4135360b225df3d00c"
+  }
+}

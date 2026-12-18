@@ -1,0 +1,55 @@
+{
+  "code": "UK0027",
+  "slug": "washopia-external-cleaning",
+  "company_name": "Washopia External Cleaning",
+  "city": "Exeter",
+  "phone": "07464 238268",
+  "address_display": "61 Admiral Way, Exeter, EX2 7GT",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "gutter cleaning",
+    "roof cleaning",
+    "decking",
+    "exterior cleaning",
+    "window cleaning"
+  ],
+  "description_en_gb": "Washopia External Cleaning offers pressure washing, driveway cleaning, patio cleaning, gutter cleaning, roof cleaning, decking, exterior cleaning, window cleaning in the Exeter area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://www.facebook.com/washopiaCleaning",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#2563eb",
+    "accent": "#60a5fa",
+    "dark": "#102a43",
+    "tint": "#edf2fd"
+  },
+  "phone_href": "tel:+447464238268",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 50.6982563,
+    "lon": -3.4834012
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      151
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "a24389e3c4eb18e6f038fcd8ed3e0ed0e79d58bc89fe94be69530df32b085439",
+    "hero_desktop": "0fb6eacf9b207fbfbc155c7e92d0ae9d74beb570d9dfebbab42f07644e074528",
+    "hero_mobile": "2a123d7539a036ce7111d3527822133b0bbbb4b3187a221515b94e55f29866a2"
+  }
+}

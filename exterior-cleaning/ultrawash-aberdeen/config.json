@@ -1,0 +1,46 @@
+{
+  "code": "UK0020",
+  "slug": "ultrawash-aberdeen",
+  "company_name": "Ultrawash Aberdeen",
+  "city": "Aberdeen",
+  "phone": "07904 359688",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "exterior cleaning"
+  ],
+  "description_en_gb": "Ultrawash Aberdeen offers pressure washing, exterior cleaning in the Aberdeen area.",
+  "rating": 5,
+  "review_count": 1,
+  "facebook_url": "https://facebook.com/UltrawashAberdeen",
+  "instagram_url": "https://instagram.com/ultrawashaberdeen",
+  "palette": {
+    "primary": "#cd4d0a",
+    "accent": "#fb923c",
+    "dark": "#101a4d",
+    "tint": "#fbf0eb"
+  },
+  "phone_href": "tel:+447904359688",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      187
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "d96f4a9c2f5fe3a73cf8b7da8ac952066b1093fea741d101ea98538863678be2",
+    "hero_desktop": "65120850bd0bc3a281c9fdbee735b53efa163bf2a9a1b7cf24bad4acb8f4b02c",
+    "hero_mobile": "c43f218c5060a849ee8c287f4beed94cbef9d9da26dcc017029994a577152525"
+  }
+}
