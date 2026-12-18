@@ -1946,3 +1946,119 @@ html { scrollbar-color: var(--lead-primary) #f5f5ff; }
   .lead-hero-art{top:auto;height:var(--hero-art-height);z-index:1}
   .lead-hero-art img{mask-image:linear-gradient(to bottom,transparent,#000 28px)}
 }
+
+/* Keep every foreground readable against an explicit brand surface. */
+.plumber-lead-template [data-id="23289e5"],
+.plumber-lead-template [data-id="94fd70b"] {
+  background: transparent !important;
+}
+
+.plumber-lead-template [data-id="23289e5"] .lead-review-summary {
+  padding: clamp(20px, 3vw, 32px);
+  gap: 18px;
+  border: 1px solid var(--lead-accent, #c6dde0);
+  background: #fff !important;
+  box-shadow: 0 8px 22px #10131b12;
+}
+.plumber-lead-template .lead-review-summary > div { min-width: 0; }
+.plumber-lead-template .lead-review-summary strong {
+  color: #141e2a;
+  margin-top: 0;
+  font-size: clamp(20px, 2.1vw, 27px);
+  overflow-wrap: anywhere;
+}
+.plumber-lead-template .lead-review-summary small {
+  color: #455464;
+  line-height: 1.5;
+}
+
+.plumber-lead-template [data-id="23289e5"] .lead-review-summary a,
+.plumber-lead-template .lead-local-map-copy a {
+  min-height: 44px;
+  align-content: center;
+  padding: 11px 17px;
+  border: 0;
+  background: var(--lead-primary-strong, #123c40) !important;
+  color: #fff !important;
+  box-shadow: none;
+  text-align: center;
+}
+
+.plumber-lead-template .lead-service-card,
+.plumber-lead-template .lead-service-card:hover {
+  border-color: var(--lead-accent, #c6dde0);
+  background: #fff;
+  box-shadow: 0 5px 0 var(--lead-accent, #c6dde0), 0 10px 24px #10131b15;
+  transform: none;
+}
+.plumber-lead-template .lead-service-card-copy {
+  min-height: 0;
+  background: #fff;
+}
+.plumber-lead-template .lead-service-card p { color: #455464; }
+
+.plumber-lead-template .lead-local-map {
+  border-color: var(--lead-accent, #c6dde0);
+  box-shadow: 0 8px 22px #10131b12;
+}
+.plumber-lead-template .lead-local-map-copy {
+  background: var(--lead-dark, #122329) !important;
+}
+.plumber-lead-template .lead-local-map-eyebrow {
+  color: var(--lead-accent, #c6dde0);
+}
+.plumber-lead-template .lead-local-map-copy a {
+  background: var(--lead-accent, #c6dde0) !important;
+  color: #13202c !important;
+}
+.plumber-lead-template .lead-local-map-preview {
+  min-height: 210px;
+  border-radius: 0;
+  background: var(--lead-accent, #c6dde0) !important;
+  color: #14242c !important;
+  text-align: center;
+  padding: 20px;
+}
+.plumber-lead-template .lead-local-map-preview span { text-decoration: underline; }
+.plumber-lead-template .lead-local-map-areas span {
+  background: var(--lead-accent, #c6dde0);
+  color: #13202c;
+}
+
+/* The quote banner uses the exterior-cleaning image assigned to each site. */
+.plumber-lead-template [data-id="cc97a01"] {
+  background: var(--lead-dark, #122329) !important;
+  border-color: var(--lead-accent, #c6dde0) !important;
+}
+.plumber-lead-template [data-id="7fe99bf"] .elementor-cta__description {
+  color: #e5edf3 !important;
+}
+.plumber-lead-template [data-id="a9d988b"] .elementor-button,
+.plumber-lead-template [data-id="14aef91"] .elementor-button,
+.plumber-lead-template [data-id="36f1681"] .elementor-button,
+.plumber-lead-template .lead-service-call,
+.plumber-lead-template .lead-reasons-cta {
+  background: var(--lead-accent, #c6dde0) !important;
+  color: #13202c !important;
+}
+.plumber-lead-template :is(.elementor-button,.lead-review-summary a,.lead-local-map a,.lead-service-call,.lead-reasons-cta):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--lead-primary-strong, #123c40);
+}
+.plumber-lead-template [data-id="7fa63d5"] a[hidden],
+.plumber-lead-template [data-id="7fa63d5"]:not(:has(a[href]:not([hidden]))) {
+  display: none !important;
+}
+@media (min-width: 768px) {
+  .plumber-lead-template [data-id="cc97a01"]::after {
+    background: var(--lead-contact-image, none) center / cover no-repeat !important;
+  }
+}
+@media (max-width: 767px) {
+  .plumber-lead-template [data-id="cc97a01"]::before {
+    background: var(--lead-contact-image, none) center / cover no-repeat !important;
+  }
+  .plumber-lead-template .lead-review-summary a { max-width: 100%; }
+  .plumber-lead-template .lead-local-map-preview { min-height: 120px; }
+}
