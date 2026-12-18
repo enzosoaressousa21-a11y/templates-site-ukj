@@ -1,0 +1,53 @@
+{
+  "code": "UK0014",
+  "slug": "clarkeys-cleaning",
+  "company_name": "Clarkey's Cleaning Services",
+  "city": "Leicester",
+  "phone": "07841 374719",
+  "address_display": "10 Shottery Avenue, Leicester, LE3 2SS",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "gutter cleaning",
+    "window cleaning",
+    "graffiti removal"
+  ],
+  "description_en_gb": "Clarkey's Cleaning Services offers pressure washing, driveway cleaning, patio cleaning, gutter cleaning, window cleaning, graffiti removal in the Leicester area.",
+  "rating": 5,
+  "review_count": 1,
+  "facebook_url": "https://www.facebook.com/ClarkeysCleaningServices",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#247a33",
+    "accent": "#51cf66",
+    "dark": "#0f2e1a",
+    "tint": "#edf4ee"
+  },
+  "phone_href": "tel:+447841374719",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 52.6166,
+    "lon": -1.1779
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      135
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "00136fd3d58ba3dbc735935adc25e326c35c02c7e5ce0369a4e9304972229c03",
+    "hero_desktop": "8a8c0f7076823b334aa0d36ccaba7b4d00c949964424e228e8d4c62bbc48528b",
+    "hero_mobile": "1292d86238959e92d14ad3dfdd4a65982a850cf42567d34158e897610acd2bb1"
+  }
+}

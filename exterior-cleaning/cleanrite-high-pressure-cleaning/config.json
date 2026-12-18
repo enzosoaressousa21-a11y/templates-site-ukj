@@ -1,0 +1,50 @@
+{
+  "code": "UK0013",
+  "slug": "cleanrite-high-pressure-cleaning",
+  "company_name": "Cleanrite High Pressure Cleaning Ltd",
+  "city": "Durham",
+  "phone": "07517 336929",
+  "address_display": "11 Moore St, Wheatley Hill, Durham, DH6 3LE",
+  "services": [
+    "pressure washing",
+    "decking",
+    "block paving"
+  ],
+  "description_en_gb": "Cleanrite High Pressure Cleaning Ltd offers pressure washing, decking, block paving in the Durham area.",
+  "rating": 5,
+  "review_count": 1,
+  "facebook_url": "https://www.facebook.com/pg/cleanritehighpressurecleaning/photos/?album_id=461499210912977&tab=album",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#b91c1c",
+    "accent": "#ef4444",
+    "dark": "#171717",
+    "tint": "#f9ecec"
+  },
+  "phone_href": "tel:+447517336929",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 54.7417054,
+    "lon": -1.4176466
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      210
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "e2c818d15fbe43f6714455ddd1ab7a0b43b223702bd82564c0cd598b0bd76ed1",
+    "hero_desktop": "4d7453bc93ace4d06bf1908d8a31f379ff23c32853e639834aa45bbe9387fcc1",
+    "hero_mobile": "9ab0d0ad7462d7edb0393f8eaedc900faafe4e3e2297faff2d112e7d1209ea9c"
+  }
+}

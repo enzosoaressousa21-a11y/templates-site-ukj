@@ -1,0 +1,50 @@
+{
+  "code": "UK0012",
+  "slug": "djh-pressure-washing",
+  "company_name": "DJH Pressure Washing",
+  "city": "Plymouth",
+  "phone": "07757 727389",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "exterior cleaning",
+    "driveway cleaning",
+    "patio cleaning",
+    "gutter cleaning",
+    "window cleaning"
+  ],
+  "description_en_gb": "DJH Pressure Washing offers pressure washing, exterior cleaning, driveway cleaning, patio cleaning, gutter cleaning, window cleaning in the Plymouth area.",
+  "rating": 5,
+  "review_count": 3,
+  "facebook_url": null,
+  "instagram_url": null,
+  "palette": {
+    "primary": "#dc2626",
+    "accent": "#f87171",
+    "dark": "#1e1033",
+    "tint": "#fceded"
+  },
+  "phone_href": "tel:+447757727389",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      154
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "b513c04d464f213bce00a9bcdcea0061f4dbbef6a6f43a6f3b068fe77f05330d",
+    "hero_desktop": "64b093e8df7afad9b34121ead37bf33c212a18988c620819fa00b10a6672be6c",
+    "hero_mobile": "a355584ca1ee460198df562fef41bf9420ef81cf1c08c6ccb2d05461f1836a88"
+  }
+}

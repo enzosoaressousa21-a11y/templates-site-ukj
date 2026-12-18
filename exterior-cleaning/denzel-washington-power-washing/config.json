@@ -1,0 +1,48 @@
+{
+  "code": "UK0021",
+  "slug": "denzel-washington-power-washing",
+  "company_name": "Denzel Washington Power Washing",
+  "city": "Preston",
+  "phone": "07488 383287",
+  "address_display": "15 West Park Avenue, Ashton-on-Ribble, Preston, PR2 1UH",
+  "services": [
+    "exterior cleaning"
+  ],
+  "description_en_gb": "Denzel Washington Power Washing offers exterior cleaning in the Preston area.",
+  "rating": 5,
+  "review_count": 14,
+  "facebook_url": "https://www.facebook.com/profile.php?id=61551890578455",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#8b6900",
+    "accent": "#f0d010",
+    "dark": "#171717",
+    "tint": "#f5f3ea"
+  },
+  "phone_href": "tel:+447488383287",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.7697204,
+    "lon": -2.7539181
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      166
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      650,
+      812
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "b72ab90497406d5b08e719c98eb9f64fb6b62fbd284bef08de730a4cd5098947",
+    "hero_desktop": "543920b0a89bdb00a9f23c34a943af96197385e0c29ff3c203f0368e00ad1cb8",
+    "hero_mobile": "e75b8de393e0843ddff343eaffb740a2ce3fdb6186f5d9460e7616db52509fc2"
+  }
+}

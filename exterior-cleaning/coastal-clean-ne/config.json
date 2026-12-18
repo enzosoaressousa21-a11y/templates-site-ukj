@@ -1,0 +1,50 @@
+{
+  "code": "UK0011",
+  "slug": "coastal-clean-ne",
+  "company_name": "Coastal Clean NE Ltd",
+  "city": "North Shields",
+  "phone": "07777 749966",
+  "address_display": "128 Waterville Rd, North Shields, NE29 6BL",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning"
+  ],
+  "description_en_gb": "Coastal Clean NE Ltd offers pressure washing, driveway cleaning, patio cleaning in the North Shields area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://www.facebook.com/share/1BjRxiELsC/",
+  "instagram_url": "https://instagram.com/coastalcleanne",
+  "palette": {
+    "primary": "#0174af",
+    "accent": "#38bdf8",
+    "dark": "#101a4d",
+    "tint": "#eaf3f8"
+  },
+  "phone_href": "tel:+447777749966",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 55.0033618,
+    "lon": -1.4605534
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      396
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "d640469d97333761369e2bf925f1fc09b0eb3cc135131fab5e15738b2a7942ef",
+    "hero_desktop": "3a956f398bd89578012bfd284cb049a77b486c6393fae1431ce9d28141b1f3b9",
+    "hero_mobile": "f562aace4a8629d2295e18b9bb44eddecee25c095fe934f442c8dd887684c6f1"
+  }
+}

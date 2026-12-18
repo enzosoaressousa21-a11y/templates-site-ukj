@@ -1,0 +1,51 @@
+{
+  "code": "UK0003",
+  "slug": "365-pressure-washing",
+  "company_name": "365 Pressure Washing Services",
+  "city": "Rotherham",
+  "phone": "07548 017253",
+  "address_display": "7 Holmes Lane, Rotherham, S61 1BS",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "gutter cleaning",
+    "decking"
+  ],
+  "description_en_gb": "365 Pressure Washing Services offers pressure washing, driveway cleaning, gutter cleaning, decking in the Rotherham area.",
+  "rating": 5,
+  "review_count": 1,
+  "facebook_url": "https://m.facebook.com/365-Pressure-Washing-Services-115835613153013/",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#ca4107",
+    "accent": "#1d8fe0",
+    "dark": "#101a3a",
+    "tint": "#faefeb"
+  },
+  "phone_href": "tel:+447548017253",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.4287659,
+    "lon": -1.3740643
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      165
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      647,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "00c64e502340a4f75717f776da48d88f277d2aef4179fef4bdfc8cc3c545909e",
+    "hero_desktop": "6c1d4e0ba891539ad512243c0f44cadb26f83bfae657ef55c51c745b2c5cab0f",
+    "hero_mobile": "5ba0d674522db8cada2e8fb2af6592fe89f01492bd92f0b7dfafe22b41c30287"
+  }
+}
