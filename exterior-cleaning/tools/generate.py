@@ -29,7 +29,7 @@ import urllib.parse, urllib.request
 from datetime import date
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageEnhance, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[2]          # ~/workspace/487-digital
 BUILD = ROOT / "build"
@@ -107,20 +107,35 @@ SERVICE_COPY = {
 def _pexels(photo_id):
     return photo_id
 SERVICE_IMAGES = {
-    "pressure washing": [_pexels(10133570), _pexels(3775124)],
-    "jet washing": [_pexels(3775124), _pexels(10133570)],
+    "pressure washing": [_pexels(3775124)],
+    "jet washing": [_pexels(3775124)],
     "driveway cleaning": [_pexels(8134820), _pexels(8092378)],
-    "patio cleaning": [_pexels(5696159), _pexels(8134848)],
-    "decking": [_pexels(12234118), _pexels(6123228)],
+    "patio cleaning": [_pexels(5696159)],
+    "decking": [_pexels(12234118)],
     "gutter cleaning": [_pexels(35153375)],
     "exterior cleaning": [_pexels(7710011), _pexels(186077)],
     "window cleaning": [_pexels(4767875), _pexels(17041923)],
     "roof cleaning": [_pexels(34439915), _pexels(37542973)],
     "block paving": [_pexels(8092378), _pexels(8134846)],
     "sealing": [_pexels(8134845)],
-    "graffiti removal": [_pexels(10133570), _pexels(3775124)],
+    "graffiti removal": [_pexels(10133570)],
     "soft wash": [_pexels(259588), _pexels(7710011)],
     "_default": [_pexels(8134820)],
+}
+
+# Ponto focal (x,y em fracao) para o crop dos cards nao cortar o assunto.
+SERVICE_FOCAL = {
+    10133570: (0.52, 0.34),   # operador lavando parede com grafite (retrato)
+    12234118: (0.50, 0.42),   # deck com mesa (retrato)
+    35153375: (0.42, 0.40),   # bico do jato + calha (retrato)
+    3775124: (0.58, 0.50),    # operadora com jato
+    5696159: (0.55, 0.55),    # patio/deck com espreguicadeiras
+    8134820: (0.50, 0.62),    # driveway pavimentado
+    8092378: (0.50, 0.66),
+    8134846: (0.50, 0.62),
+    8134845: (0.50, 0.62),
+    34439915: (0.50, 0.50),
+    37542973: (0.50, 0.55),
 }
 
 # Icones SVG proprios (stroke, 24x24), um por tipo de servico.
@@ -309,15 +324,16 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  nav.main ul{flex-direction:column;gap:0}
  nav.main a{display:block;padding:12px 14px;font-size:15px;border-radius:5px}
  .burger{display:flex}
- .hero-panel{width:calc(100% - 24px);min-height:0;margin:0 auto 28px;border-radius:14px;display:flex;flex-direction:column;background:var(--dark)}
+ .hero-panel{width:calc(100% - 24px);min-height:0;margin:0 auto 28px;border-radius:14px;display:flex;flex-direction:column;justify-content:center;background:var(--dark)}
  .hero-media{display:none}
  .hero-shade{display:none}
- .hero-content{order:1;width:100%;max-width:none;padding:38px 22px 36px;text-align:center}
- .hero-content h1{max-width:11.5ch;margin:0 auto;font-size:clamp(27px,7.7vw,31px);font-weight:650;line-height:1.04;letter-spacing:-.7px;text-wrap:balance}
+ .hero-content{order:1;width:100%;max-width:none;margin:auto;padding:42px 24px;text-align:center}
+ .hero-content h1{max-width:13ch;margin:0 auto;font-size:clamp(26px,7.2vw,30px);font-weight:650;line-height:1.08;letter-spacing:-.6px;text-wrap:balance}
  .hero-tagline{font-size:15px}
  .hero-sub{font-size:13px;margin-left:auto;margin-right:auto}
- .checks{gap:8px;margin:18px 0 4px}
- .checks li{justify-content:center;text-align:center;font-size:12px;line-height:1.38}
+ .checks{gap:9px;margin:18px auto 4px;justify-items:center}
+ .checks li{justify-content:center;align-items:center;text-align:center;font-size:12px;line-height:1.38;max-width:32ch}
+ .checks svg{margin-top:0}
  .hero-note{margin-left:auto;margin-right:auto;font-size:11px}
  .hero-ctas .btn{width:min(230px,80%);min-height:48px;font-size:12px}
  section.block{padding:52px 0}
@@ -326,7 +342,7 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .service-photo{aspect-ratio:1.55/1;border-radius:13px 13px 0 0}
  .service-copy{min-height:0;padding:20px 18px 22px}
  .about-panel{width:calc(100% - 24px);min-height:0;margin:36px auto 0;border-radius:14px;flex-direction:column}
- .about-photo{flex:none;height:240px;background-position:center 20%}
+ .about-photo{flex:none;height:300px;background-image:var(--hero-m);background-position:center 14%}
  .about-copy{flex:none;padding:28px 22px 30px;text-align:center}
  .about-copy-inner{margin:0 auto}
  .about-copy h2{max-width:12ch;margin:0 auto 12px;font-size:27px}
@@ -340,7 +356,7 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .review-summary{flex-direction:column;align-items:flex-start;padding:27px 23px}
  .review-summary .btn{width:100%}
  .contact-panel{width:calc(100% - 24px);min-height:0;margin:40px auto 0;border-radius:14px}
- .contact-photo{position:relative;width:100%;height:250px}
+ .contact-photo{position:relative;width:100%;height:300px;background-image:var(--hero-m);background-position:center 14%}
  .contact-copy{width:100%;padding:42px 22px 28px;text-align:center}
  .contact-copy h2{max-width:15ch;margin:0 auto;font-size:27px}
  .contact-copy p{max-width:31ch;margin-left:auto;margin-right:auto;font-size:14px}
@@ -399,25 +415,32 @@ SITE_JS = r"""
 SERVICE_IMG_DIR = Path(__file__).resolve().parent / "service-images"
 
 def service_photo_css():
-    """Regras .svc-* com as fotos do Pexels embutidas (WebP 760x520)."""
+    """Regras .svcimg-<id> unicas, fotos Pexels 1400px embutidas 800x547 q68."""
     rules = []
-    for service, ids in SERVICE_IMAGES.items():
-        if service == "_default":
-            continue
-        slug = re.sub(r"[^a-z0-9]+", "-", service)
-        for variant, photo_id in enumerate(ids):
-            src = SERVICE_IMG_DIR / ("%d.jpg" % photo_id)
-            img = Image.open(src).convert("RGB")
-            # crop central para 760x520 (proporcao do card)
-            target = 760 / 520
-            w, h = img.size
-            if w / h > target:
-                nw = int(h * target); x = (w - nw) // 2; img = img.crop((x, 0, x + nw, h))
-            else:
-                nh = int(w / target); y = (h - nh) // 2; img = img.crop((0, y, w, y + nh))
-            img = img.resize((640, 438), Image.LANCZOS)
-            rules.append(".svc-%s-%d{background-image:url(%s)}"
-                         % (slug, variant, data_uri_webp(img, 60)))
+    seen = []
+    for ids in SERVICE_IMAGES.values():
+        for photo_id in ids:
+            if photo_id not in seen:
+                seen.append(photo_id)
+    for photo_id in seen:
+        src = SERVICE_IMG_DIR / ("%d.jpg" % photo_id)
+        img = Image.open(src).convert("RGB")
+        target = 800 / 547
+        w, h = img.size
+        fx, fy = SERVICE_FOCAL.get(photo_id, (0.5, 0.5))
+        if w / h > target:
+            nw = int(h * target)
+            x = min(max(int(w * fx - nw / 2), 0), w - nw)
+            img = img.crop((x, 0, x + nw, h))
+        else:
+            nh = int(w / target)
+            y = min(max(int(h * fy - nh / 2), 0), h - nh)
+            img = img.crop((0, y, w, y + nh))
+        img = img.resize((800, 547), Image.LANCZOS)
+        img = ImageEnhance.Color(img).enhance(1.04)
+        img = ImageEnhance.Sharpness(img).enhance(1.18)
+        rules.append(".svcimg-%d{background-image:url(%s)}"
+                     % (photo_id, data_uri_webp(img, 68)))
     return "\n".join(rules)
 
 # ---------------------------------------------------------------- helpers
@@ -586,8 +609,8 @@ def render_company(c, assets, geo):
     pal = c["palette"]
     # accent for gradients/badges: light tint of primary (template accent is pale)
     accent_light = tint_of(pal["primary"], 0.78)
-    style_vars = ("--primary:%s;--accent:%s;--dark:%s;--tint:%s;--hero-d:url(%s)"
-                  % (pal["primary"], accent_light, pal["dark"], pal["tint"], assets["hero_d"]))
+    style_vars = ("--primary:%s;--accent:%s;--dark:%s;--tint:%s;--hero-d:url(%s);--hero-m:url(%s)"
+                  % (pal["primary"], accent_light, pal["dark"], pal["tint"], assets["hero_d"], assets["hero_m"]))
 
     nav = [("#about", "About"), ("#services", "Services")]
     if has_reviews:
@@ -608,7 +631,7 @@ def render_company(c, assets, geo):
     for i, s in enumerate(services):
         options = SERVICE_IMAGES.get(s, SERVICE_IMAGES["_default"])
         variant = (variant_seed + i) % len(options)
-        svc_class = "svc-" + re.sub(r"[^a-z0-9]+", "-", s) + "-%d" % variant
+        svc_class = "svcimg-%d" % options[variant]
         cards.append(
             '<article class="service-card"><div class="service-photo %s" role="img" '
             'aria-label="%s"></div>'
@@ -1215,7 +1238,7 @@ def validate(rows, full=True):
             problems.append("%s: tel esperado %s nao encontrado" % (r["code"], expected_tel))
         if "noindex" not in low:
             problems.append("%s: sem noindex" % r["code"])
-        if "service-photo svc-" not in text:
+        if "service-photo svcimg-" not in text:
             problems.append("%s: cards de servico sem foto da internet" % r["code"])
         if "../_shared/site.css" not in text or "../_shared/site.js" not in text:
             problems.append("%s: referencia _shared incorreta" % r["code"])
