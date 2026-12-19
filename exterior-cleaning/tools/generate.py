@@ -138,18 +138,6 @@ SERVICE_FOCAL = {
     37542973: (0.50, 0.55),
 }
 
-# Foto da internet na secao CTA "Need exterior cleaning help?" (correcao
-# do usuario v7; substitui a foto do profissional nessa secao):
-# fotos Pexels (licenca livre) de casas/driveways limpos, em rotacao por
-# empresa. Fonte: https://www.pexels.com/photo/<id>/
-CTA_IMAGES = [_pexels(8134847), _pexels(8134848), _pexels(8134849), _pexels(8134850)]
-CTA_FOCAL = {
-    8134847: (0.50, 0.52),   # casa moderna + driveway pavimentado
-    8134848: (0.50, 0.52),   # casa moderna + driveway
-    8134849: (0.50, 0.48),   # casa + gramado/piscina
-    8134850: (0.50, 0.52),   # frente da casa + driveway
-}
-
 # Icones SVG proprios (stroke, 24x24), um por tipo de servico.
 ICONS = {
     "pressure washing": '<path d="M4 20l6-6"/><path d="M13 4l7 7-3 3-7-7z"/><path d="M17 3l4 4M20 10l1.5 1.5M14 2l1 2"/>',
@@ -265,16 +253,6 @@ section.reasons{background:radial-gradient(circle at 50% 0%,color-mix(in srgb,va
 .review-stars{color:#ffca42;font-size:24px;letter-spacing:3px}
 .review-summary small{display:block;margin-top:8px;color:rgba(255,255,255,.76);font-size:14px}
 .review-summary .btn{background:#fff;box-shadow:0 8px 0 rgba(20,20,20,.22);text-transform:none;font-size:14px}
-/* Contact CTA — photo right, copy left, support badge */
-.contact-panel{position:relative;isolation:isolate;overflow:hidden;width:min(1180px,calc(100% - 80px));min-height:430px;margin:78px auto;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);border-radius:26px;background:linear-gradient(104deg,var(--dark) 0%,color-mix(in srgb,var(--dark) 85%,var(--primary)) 58%,color-mix(in srgb,var(--primary) 70%,#000) 100%);box-shadow:0 21px 48px rgba(20,20,20,.16)}
-.contact-photo{position:absolute;z-index:0;inset:0 0 0 auto;width:51%;background-size:cover;background-position:center;background-repeat:no-repeat}
-.contact-photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--dark) 0%,transparent 34%)}
-.contact-copy{position:relative;z-index:1;width:min(590px,62%);padding:70px 64px;color:#fff}
-.contact-eyebrow{color:var(--accent);font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
-.contact-copy h2{max-width:12ch;font-size:clamp(36px,3.3vw,49px);font-weight:760;letter-spacing:-.055em;line-height:1.04}
-.contact-copy p{max-width:53ch;margin-top:17px;color:rgba(255,255,255,.84);font-size:16px;line-height:1.52}
-.contact-copy .btn{margin-top:28px;min-width:254px}
-.support-badge{position:absolute;z-index:2;right:44px;bottom:42px;width:238px;padding:18px 17px;border-radius:16px;background:linear-gradient(110deg,var(--accent),var(--primary));color:#1a1a1a;font-size:15px;font-weight:750;line-height:1.25;text-align:center;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.2)}
 /* Local map */
 .local-map{display:grid;grid-template-columns:minmax(240px,.85fr) minmax(360px,1.15fr);overflow:hidden;border:1px solid color-mix(in srgb,var(--primary) 36%,transparent);border-radius:20px;background:#fff;box-shadow:0 15px 34px rgba(20,20,20,.1);margin-top:44px}
 .local-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:42px;background:linear-gradient(145deg,var(--dark),color-mix(in srgb,var(--dark) 80%,var(--primary)));color:#fff}
@@ -367,13 +345,6 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .reason-card{min-height:0;padding:51px 23px 26px}
  .review-summary{flex-direction:column;align-items:flex-start;padding:27px 23px}
  .review-summary .btn{width:100%}
- .contact-panel{width:calc(100% - 24px);min-height:0;margin:40px auto 0;border-radius:14px}
- .contact-photo{position:relative;width:100%;height:300px;background-position:center}
- .contact-photo::before{background:linear-gradient(180deg,transparent 62%,var(--dark) 100%)}
- .contact-copy{width:100%;padding:42px 22px 28px;text-align:center}
- .contact-copy h2{max-width:15ch;margin:0 auto;font-size:27px}
- .contact-copy p{max-width:31ch;margin-left:auto;margin-right:auto;font-size:14px}
- .support-badge{position:relative;right:auto;bottom:auto;display:block;width:calc(100% - 36px);margin:0 auto 24px}
  .local-copy{padding:30px 24px}
  .local-copy h2{font-size:29px}
  .map-frame{min-height:270px}
@@ -456,29 +427,6 @@ def service_photo_css():
                      % (photo_id, data_uri_webp(img, 68)))
     return "\n".join(rules)
 
-def cta_photo_css():
-    """Regras .ctaimg-<id>, fotos Pexels embutidas 1000x760 q66."""
-    rules = []
-    for photo_id in CTA_IMAGES:
-        src = SERVICE_IMG_DIR / ("%d.jpg" % photo_id)
-        img = Image.open(src).convert("RGB")
-        target = 1000 / 760
-        w, h = img.size
-        fx, fy = CTA_FOCAL.get(photo_id, (0.5, 0.5))
-        if w / h > target:
-            nw = int(h * target)
-            x = min(max(int(w * fx - nw / 2), 0), w - nw)
-            img = img.crop((x, 0, x + nw, h))
-        else:
-            nh = int(w / target)
-            y = min(max(int(h * fy - nh / 2), 0), h - nh)
-            img = img.crop((0, y, w, y + nh))
-        img = img.resize((1000, 760), Image.LANCZOS)
-        img = ImageEnhance.Color(img).enhance(1.04)
-        img = ImageEnhance.Sharpness(img).enhance(1.15)
-        rules.append(".ctaimg-%d{background-image:url(%s)}"
-                     % (photo_id, data_uri_webp(img, 66)))
-    return "\n".join(rules)
 
 # ---------------------------------------------------------------- helpers
 def esc(s):
@@ -569,7 +517,7 @@ MOBILE_SUBJECT_X = {
 }
 
 def hero_mobile_uri(path, code):
-    """Foto mobile (About/CTA): recorte mais fechado, centrado no profissional.
+    """Foto mobile (About): recorte mais fechado, centrado no profissional.
 
     Mantem 84% da largura em volta do centro real do profissional de cada
     empresa, removendo principalmente a sobra da direita; espacos laterais
@@ -708,7 +656,6 @@ def render_company(c, assets, geo):
                esc(title_service(s)),
                esc(SERVICE_COPY.get(s, "Ask us about %s in the %s area." % (s, city)))))
     service_cards = "\n          ".join(cards)
-    cta_class = "ctaimg-%d" % CTA_IMAGES[variant_seed % len(CTA_IMAGES)]
 
     reason_icons = [
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
@@ -875,20 +822,7 @@ def render_company(c, assets, geo):
     </div>
   </section>
 %(reviews)s
-  <section id="contact">
-    <div class="contact-panel">
-      <div class="contact-photo %(cta_class)s" role="img" aria-label="Clean exterior and driveway"></div>
-      <div class="contact-copy">
-        <p class="contact-eyebrow">Need exterior cleaning help?</p>
-        <h2>Don’t wait for things to get worse!</h2>
-        <p>Call us with your address and a short description of the surface. A quick conversation is often enough to clarify the issue and the right next step.</p>
-        <a class="btn" href="%(href)s">Request a free estimate</a>
-      </div>
-      <a class="support-badge" href="%(href)s">Need help with your exterior cleaning?<br>Call %(phone)s</a>
-    </div>
-  </section>
-
-  <section class="block" style="padding-top:20px">
+  <section class="block" style="padding-top:56px">
     <div class="wrap">
       <p class="kicker">Covered areas</p>
       <h2 class="section-title">%(city)s &amp; nearby areas</h2>
@@ -915,7 +849,7 @@ def render_company(c, assets, geo):
     </div>
   </section>
 </main>
-<footer class="site">
+<footer class="site" id="contact">
   <span class="footer-logo"><img src="%(logo)s" alt="%(name)s logo"></span>
   <p class="footer-copy">Copyright © <span data-year>%(year)d</span> | %(name)s, %(city)s</p>
   <div class="footer-contacts">
@@ -942,7 +876,6 @@ def render_company(c, assets, geo):
         "tagline": esc("%s — cleaned properly by a local team." % title_service(services[0]) if services else "Cleaned properly by a local team."),
         "services_join": esc(join_en(services)), "checks": checks,
         "service_cards": service_cards, "reason_cards": reason_cards,
-        "cta_class": cta_class,
         "audiences": audiences, "social_rail": social_rail,
         "reviews": reviews_html, "map": map_html, "maps": maps_link,
         "areas": areas_chips, "faq": faq_html,
@@ -1142,7 +1075,7 @@ def build(only=None):
         print("Nenhuma empresa encontrada.", file=sys.stderr)
         return 1
     (OUT / "_shared").mkdir(parents=True, exist_ok=True)
-    (OUT / "_shared" / "site.css").write_text(SITE_CSS.strip() + "\n" + service_photo_css() + "\n" + cta_photo_css() + "\n", encoding="utf-8")
+    (OUT / "_shared" / "site.css").write_text(SITE_CSS.strip() + "\n" + service_photo_css() + "\n", encoding="utf-8")
     (OUT / "_shared" / "site.js").write_text(SITE_JS.strip() + "\n", encoding="utf-8")
     (OUT / "privacy.html").write_text(legal_page("Privacy Policy", PRIVACY_BODY), encoding="utf-8")
     (OUT / "terms.html").write_text(legal_page("Terms of Use", TERMS_BODY), encoding="utf-8")
