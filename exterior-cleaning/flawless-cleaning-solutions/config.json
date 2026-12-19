@@ -1,0 +1,52 @@
+{
+  "code": "UK0026",
+  "slug": "flawless-cleaning-solutions",
+  "company_name": "Flawless Cleaning Solutions Ltd",
+  "city": "Romford",
+  "phone": "07984 530227",
+  "address_display": "9 Fullers Close, Romford, RM5 3JS",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "gutter cleaning",
+    "roof cleaning"
+  ],
+  "description_en_gb": "Flawless Cleaning Solutions Ltd offers pressure washing, driveway cleaning, patio cleaning, gutter cleaning, roof cleaning in the Romford area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://www.facebook.com/FlawlessCleaningSolutionsEssex",
+  "instagram_url": "https://www.instagram.com/flawless_cleaning_solutions/",
+  "palette": {
+    "primary": "#077f9c",
+    "accent": "#22d3ee",
+    "dark": "#101a33",
+    "tint": "#ebf4f7"
+  },
+  "phone_href": "tel:+447984530227",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 51.5986987,
+    "lon": 0.1656438
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      157
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "e76fbc7d2e77c4ce8705da00303ab59e130def5000f84f224a379511910e0342",
+    "hero_desktop": "7bc8948183781c70f11150a89b547fb66fd7e2aad3b821ddf5f538155fac6967",
+    "hero_mobile": "47fc8750a2c7a5f3214325823d2e191e87f49fe36b7383c63d5a2e24bcb0bc2b"
+  }
+}

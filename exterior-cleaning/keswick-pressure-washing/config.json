@@ -1,0 +1,47 @@
+{
+  "code": "UK0017",
+  "slug": "keswick-pressure-washing",
+  "company_name": "Keswick Pressure Washing",
+  "city": "Keswick",
+  "phone": "07300 477751",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "patio cleaning",
+    "exterior cleaning"
+  ],
+  "description_en_gb": "Keswick Pressure Washing offers pressure washing, patio cleaning, exterior cleaning in the Keswick area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://facebook.com/keswickpressurewashing",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#247a33",
+    "accent": "#51cf66",
+    "dark": "#12291a",
+    "tint": "#edf4ee"
+  },
+  "phone_href": "tel:+447300477751",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      153
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "fade908e5fea2c07023dd7986469696ee1b606514315104eec1eea08935e94bb",
+    "hero_desktop": "c4dd696234b7bfe95109f30ea684d21170d2a3187aa9061c62cd50e9fd7a4797",
+    "hero_mobile": "f7e43cc0dac372e98e3aa35b9758cb7aa824303d1f86cc96f885ecf4761897e7"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "code": "UK0019",
+  "slug": "bl-pressure-washing",
+  "company_name": "B&L Pressure Washing",
+  "city": "Blackpool",
+  "phone": "07555 289089",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "jet washing",
+    "gutter cleaning",
+    "graffiti removal"
+  ],
+  "description_en_gb": "B&L Pressure Washing offers pressure washing, driveway cleaning, patio cleaning, jet washing, gutter cleaning, graffiti removal in the Blackpool area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://www.facebook.com/share/1ETcZC2qKtBhCg72/",
+  "instagram_url": "https://www.instagram.com/b3lpressurewaahinglimited",
+  "palette": {
+    "primary": "#2563eb",
+    "accent": "#60a5fa",
+    "dark": "#101a4d",
+    "tint": "#edf2fd"
+  },
+  "phone_href": "tel:+447555289089",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      204
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "3cffbf1e4381948a90c31bbf67a9075a6171fa4409b3f8dd48289d60f1b83e9e",
+    "hero_desktop": "807d35f070ac993afae4545bad281aac15a86c288a1bc3855f78a2d821d7f071",
+    "hero_mobile": "d3d27252636466ab9241d48c0d7f13bf970802c53f584480adb64e156bb40ece"
+  }
+}

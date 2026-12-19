@@ -1,0 +1,52 @@
+{
+  "code": "UK0005",
+  "slug": "starfish-exterior-cleaning",
+  "company_name": "Starfish Exterior Cleaning",
+  "city": "Leeds",
+  "phone": "07769 904928",
+  "address_display": "4 New Fairfield St, Leeds, LS13 3BR",
+  "services": [
+    "pressure washing",
+    "gutter cleaning",
+    "exterior cleaning",
+    "window cleaning",
+    "decking"
+  ],
+  "description_en_gb": "Starfish Exterior Cleaning offers pressure washing, gutter cleaning, exterior cleaning, window cleaning, decking in the Leeds area.",
+  "rating": 5,
+  "review_count": 5,
+  "facebook_url": "https://www.facebook.com/share/1BQTzDQduj/",
+  "instagram_url": "https://www.instagram.com/starfish_exterior_cleaning",
+  "palette": {
+    "primary": "#ca4107",
+    "accent": "#f58220",
+    "dark": "#262626",
+    "tint": "#faefeb"
+  },
+  "phone_href": "tel:+447769904928",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.8084073,
+    "lon": -1.6406874
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      170
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "5448a4923ceacd8b61b2676c171a12c084429cb05934bfa45ef84bc6b17480ca",
+    "hero_desktop": "cfda6e0a87066a8f3a076137fdf1ee5ecedfb75d95d2efb5f8468865b40439fa",
+    "hero_mobile": "438bc5fdcc635f4253425c9909babd516fa92b56dcee8a27edf0ca3482df1211"
+  }
+}

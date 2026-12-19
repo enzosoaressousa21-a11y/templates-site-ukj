@@ -1,0 +1,52 @@
+{
+  "code": "UK0015",
+  "slug": "pressure-washing-goole",
+  "company_name": "Pressure Washing Ltd",
+  "city": "Goole",
+  "phone": "07717 643228",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "patio cleaning",
+    "gutter cleaning",
+    "roof cleaning",
+    "decking",
+    "block paving",
+    "sealing",
+    "graffiti removal"
+  ],
+  "description_en_gb": "Pressure Washing Ltd offers pressure washing, patio cleaning, gutter cleaning, roof cleaning, decking, block paving, sealing, graffiti removal in the Goole area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://www.facebook.com/Pressure-Washing-Ltd-103918725764703/",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#0174af",
+    "accent": "#38bdf8",
+    "dark": "#1f2937",
+    "tint": "#eaf3f8"
+  },
+  "phone_href": "tel:+447717643228",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      112
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "95004cf8d7bbd21eb10112706c1752a0ba571a0b2d3a1e4435b5a51b0fc208ff",
+    "hero_desktop": "f5f3aa2904c19033ad4c165787f70bc6c1367559585a45d5c229aae049c8f451",
+    "hero_mobile": "4dda3f1b3bf1da57f80d644dcfead56006dc65c291ba59e938e2f51915dec4b5"
+  }
+}

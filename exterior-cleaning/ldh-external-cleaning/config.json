@@ -1,0 +1,53 @@
+{
+  "code": "UK0022",
+  "slug": "ldh-external-cleaning",
+  "company_name": "Ldh External Cleaning Services",
+  "city": "Wrexham",
+  "phone": "07908 770802",
+  "address_display": "5 Manor Grove Dodds Lane, Gwersyllt, Wrexham, LL11 4NP",
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "gutter cleaning",
+    "decking",
+    "graffiti removal"
+  ],
+  "description_en_gb": "Ldh External Cleaning Services offers pressure washing, driveway cleaning, patio cleaning, gutter cleaning, decking, graffiti removal in the Wrexham area.",
+  "rating": 5,
+  "review_count": 1,
+  "facebook_url": "https://www.facebook.com/LDHExternalCleaningServices",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#1d4ed8",
+    "accent": "#3b82f6",
+    "dark": "#0f2a5c",
+    "tint": "#ecf0fb"
+  },
+  "phone_href": "tel:+447908770802",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.0723,
+    "lon": -3.01451
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      267
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "e7d7da37468e4f935f6496cdc6c6de0a9c404ba0c0542338f984d5624d370fdb",
+    "hero_desktop": "d390304983fff69cf697fc66523073a13026ede7164115b6415a6373596c1a4c",
+    "hero_mobile": "7d0790c0b9d8cfe3615a6e4c6a32eb39305e76044e761ea480e5fb46d9c953ea"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "code": "UK0010",
+  "slug": "splash-bros-pressure-washing",
+  "company_name": "Splash Bros Pressure Washing",
+  "city": "London",
+  "phone": "07386 707264",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "driveway cleaning",
+    "patio cleaning",
+    "jet washing",
+    "gutter cleaning",
+    "graffiti removal"
+  ],
+  "description_en_gb": "Splash Bros Pressure Washing offers pressure washing, driveway cleaning, patio cleaning, jet washing, gutter cleaning, graffiti removal in the London area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": null,
+  "instagram_url": null,
+  "palette": {
+    "primary": "#4d7d09",
+    "accent": "#a3e635",
+    "dark": "#101a33",
+    "tint": "#f0f4eb"
+  },
+  "phone_href": "tel:+447386707264",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      225
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "25707a73e5aeac292ec9fa58918dc998bcfcd5ca7ec1d831aa61c2a4ce57f235",
+    "hero_desktop": "340c0aba3046f14464a1abbc2cbff6767be5bf5f640018a7ccf959d5c204ad35",
+    "hero_mobile": "b7b9cd6cb2012a6c45e5d2b1a0d2e2bebd2e9940dc41f834247b14f8e1f3972c"
+  }
+}

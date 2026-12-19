@@ -1,0 +1,49 @@
+{
+  "code": "UK0023",
+  "slug": "smith-and-son-gardening",
+  "company_name": "Smith and Son Gardening Services",
+  "city": "Sheffield",
+  "phone": "07796 437329",
+  "address_display": "34 Smelter Wood Crescent, Sheffield, S13 8RE",
+  "services": [
+    "pressure washing",
+    "decking"
+  ],
+  "description_en_gb": "Smith and Son Gardening Services offers pressure washing, decking in the Sheffield area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": null,
+  "instagram_url": null,
+  "palette": {
+    "primary": "#4d7c0f",
+    "accent": "#84cc16",
+    "dark": "#1a2e12",
+    "tint": "#f0f4eb"
+  },
+  "phone_href": "tel:+447796437329",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 53.361543,
+    "lon": -1.3906874
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      135
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "2e782e02d241076ee21bfb0f75a52dfc3bc4954b0252beb705276478b2150cb8",
+    "hero_desktop": "e741217914e7f848e464424291cc29401c056945c38ed12a21057bddc51764e6",
+    "hero_mobile": "21ce16d74ca321ab33fa9886c1b1fed3709e1b3e2e3802300cc97186e8d11c10"
+  }
+}

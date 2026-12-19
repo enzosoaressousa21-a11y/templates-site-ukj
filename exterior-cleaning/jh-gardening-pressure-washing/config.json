@@ -1,0 +1,48 @@
+{
+  "code": "UK0030",
+  "slug": "jh-gardening-pressure-washing",
+  "company_name": "JH Gardening & Pressure Washing",
+  "city": "Manchester",
+  "phone": "07851 659739",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "decking",
+    "block paving",
+    "exterior cleaning"
+  ],
+  "description_en_gb": "JH Gardening & Pressure Washing offers pressure washing, decking, block paving, exterior cleaning in the Manchester area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": "https://facebook.com/jhgardeningandpressurewashing",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#307a21",
+    "accent": "#65c74d",
+    "dark": "#12291a",
+    "tint": "#eef4ed"
+  },
+  "phone_href": "tel:+447851659739",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      163
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "2260c11d9783e53321c22e65ab3f9ac68d8b5f7e38780ad51067b3e47793eb2f",
+    "hero_desktop": "e6916ff48d933f9d78f7df8019143564147a015a80154f03870ad403ed4fe434",
+    "hero_mobile": "d1efd334b42b5cb5b76b9b7a45605e92b1547247bbb90d2a6dd28d277e9da7b0"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "code": "UK0009",
+  "slug": "skoosh",
+  "company_name": "Skoosh",
+  "city": "Glasgow",
+  "phone": "07725 058803",
+  "address_display": null,
+  "services": [
+    "pressure washing",
+    "driveway cleaning"
+  ],
+  "description_en_gb": "Skoosh offers pressure washing, driveway cleaning in the Glasgow area.",
+  "rating": null,
+  "review_count": 0,
+  "facebook_url": null,
+  "instagram_url": null,
+  "palette": {
+    "primary": "#04845c",
+    "accent": "#10d090",
+    "dark": "#0b2b33",
+    "tint": "#eaf5f1"
+  },
+  "phone_href": "tel:+447725058803",
+  "map_embedded": false,
+  "geocode": null,
+  "embedded_images": {
+    "logo_px": [
+      560,
+      188
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "da6eee74c7baaea3de8925a663c317b089f9d9fdfd0381db5eccb506e3281ee5",
+    "hero_desktop": "63fa03d76d9563b00993fe3fa49bef8d80ba87633d1908667be83915034eda18",
+    "hero_mobile": "6c993d720657260e569dd1aae6fbbbe0e089182ffb011d1fc9544828774bda85"
+  }
+}

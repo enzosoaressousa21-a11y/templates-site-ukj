@@ -1,0 +1,50 @@
+{
+  "code": "UK0006",
+  "slug": "edinburgh-power-clean",
+  "company_name": "The Edinburgh Power Clean Co",
+  "city": "Edinburgh",
+  "phone": "07931 782733",
+  "address_display": "19 Balmwell Grove, Edinburgh, EH16 6HG",
+  "services": [
+    "pressure washing",
+    "exterior cleaning",
+    "decking"
+  ],
+  "description_en_gb": "The Edinburgh Power Clean Co offers pressure washing, exterior cleaning, decking in the Edinburgh area.",
+  "rating": 5,
+  "review_count": 6,
+  "facebook_url": "https://www.facebook.com/profile.php?id=61571755899340",
+  "instagram_url": null,
+  "palette": {
+    "primary": "#0174af",
+    "accent": "#38bdf8",
+    "dark": "#0c1a33",
+    "tint": "#eaf3f8"
+  },
+  "phone_href": "tel:+447931782733",
+  "map_embedded": true,
+  "geocode": {
+    "lat": 55.9030962,
+    "lon": -3.1588133
+  },
+  "embedded_images": {
+    "logo_px": [
+      560,
+      159
+    ],
+    "hero_desktop_px": [
+      1600,
+      667
+    ],
+    "hero_mobile_px": [
+      543,
+      809
+    ],
+    "note": "Logo/heros embedded as WebP data URIs (GitHub connector is text-only)."
+  },
+  "source_hashes": {
+    "logo": "ee7538090c4a668801602704ec10100d899b2dcdafe6de917538a38269e9113f",
+    "hero_desktop": "3acdef1cafc015ad595d851d2d6348303a9d6eb16b09aaba15e5d4ac4a14260f",
+    "hero_mobile": "2a2d6de41c7d9bb866a4181cb7a8aa97c899c54ddf682a90f9be2afaa11d3161"
+  }
+}
