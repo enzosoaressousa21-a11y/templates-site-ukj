@@ -1,0 +1,377 @@
+(() => {
+  "use strict";
+
+  const data = window.LEAD_DATA || {};
+  const business = data.business || {};
+  const theme = data.theme || {};
+  const $ = (selector, scope = document) => scope.querySelector(selector);
+  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+  const byId = (id) => $(`[data-id="${id}"]`);
+  const setText = (selector, value, scope = document) => {
+    const node = $(selector, scope);
+    if (node && value) node.textContent = value;
+  };
+  const phoneUrl = business.phoneHref ? `tel:${business.phoneHref}` : "#contact";
+
+  function applyTheme() {
+    const root = document.documentElement.style;
+    root.setProperty("--lead-primary", theme.primary || "#0011ff");
+    root.setProperty("--lead-primary-strong", theme.primaryStrong || theme.primary || "#0011ff");
+    root.setProperty("--lead-accent", theme.accent || "#00aaff");
+    root.setProperty("--lead-dark", theme.dark || "#000766");
+    root.setProperty("--e-global-color-primary", theme.primary || "#0011ff");
+    root.setProperty("--e-global-color-accent", theme.accent || theme.primary || "#0011ff");
+    document.body.classList.add("plumber-lead-template");
+    const hero = byId("fc30b50");
+    if (hero && theme.heroImage && theme.heroMobile) {
+      const desktopUrl = new URL(theme.heroImage, location.href).href;
+      const mobileUrl = new URL(theme.heroMobile, location.href).href;
+      const picture = document.createElement("picture");
+      picture.className = "lead-hero-art";
+      const source = document.createElement("source");
+      source.media = "(max-width: 767px)";
+      source.srcset = mobileUrl;
+      const image = document.createElement("img");
+      image.alt = "";
+      image.fetchPriority = "high";
+      image.addEventListener("error", () => {
+        const fallback = image.currentSrc === mobileUrl ? desktopUrl : mobileUrl;
+        source.remove();
+        image.src = fallback;
+      }, { once: true });
+      image.src = desktopUrl;
+      picture.append(source, image);
+      hero.prepend(picture);
+    }
+  }
+
+  function applyIdentity() {
+    document.documentElement.lang = (data.locale || "en").split("-")[0];
+    document.title = `${business.name || "Local plumber"} | ${business.city || "Plumbing services"}`;
+    $$('img[data-slot="brand-logo"], img[src*="lead-logo-placeholder"]').forEach((image) => {
+      image.removeAttribute("srcset");
+      image.removeAttribute("sizes");
+      if (business.logo) {
+        image.src = business.logo;
+        image.alt = `${business.name} logo`;
+        return;
+      }
+      const wordmark = document.createElement("strong");
+      wordmark.className = "lead-wordmark";
+      wordmark.textContent = business.name || "Local plumbing business";
+      image.replaceWith(wordmark);
+    });
+    $$('a[href^="tel:"]').forEach((link) => { link.href = phoneUrl; });
+    $$('a[href*="wa.me"]').forEach((link) => { link.href = phoneUrl; });
+    $$('a[href^="mailto:"], a[href*="email-protection"]').forEach((link) => {
+      link.href = business.email ? `mailto:${business.email}` : "#contact";
+    });
+    const ctaLabel = data.contact?.button || "Request a free estimate";
+    $$(".elementor-button-text").forEach((node) => { node.textContent = ctaLabel; });
+    const copyright = $('.elementor-image-box-description', byId("5d8b8c6"));
+    if (copyright) copyright.textContent = `Copyright © ${new Date().getFullYear()} | ${business.name || "Local plumbing business"}`;
+
+    $$('[data-id="0a65721"] .elementor-icon-list-text, [data-id="4ccd6e1"] .elementor-icon-list-text').forEach((node) => {
+      const value = node.textContent.trim();
+      if (/local plumbing business/i.test(value)) node.textContent = business.name || value;
+      else if (/^[+0-9()\s-]{7,}$/.test(value)) node.textContent = business.phone || value;
+      else if (value.includes("@")) node.textContent = business.email || value;
+    });
+    if (copyright) copyright.setAttribute("translate", "no");
+    $$('[data-id="0a65721"] .elementor-icon-list-text, [data-id="4ccd6e1"] .elementor-icon-list-text').forEach((node) => node.setAttribute("translate", "no"));
+
+
+    applySocialLinks();
+  }
+
+  function applyNavigation() {
+    const portuguese = String(data.locale || "").toLowerCase().startsWith("pt");
+    const labels = portuguese
+      ? { about: "Sobre nós", services: "Serviços", reviews: "Avaliações", contact: "Contato" }
+      : { about: "About", services: "Services", reviews: "Reviews", contact: "Contact" };
+    Object.entries(labels).forEach(([key, label]) => {
+      $$(`a[href="#${key === "reviews" ? "review" : key}"]`).forEach((link) => { link.textContent = key === "reviews" && !business.reviewCount ? "Listing" : label; });
+    });
+  }
+
+  function makeMobileNavigationInteractive() {
+    const root = byId("5c33cc5");
+    if (!root) return;
+    const toggle = $(".elementor-menu-toggle", root);
+    const dropdown = $(".elementor-nav-menu--dropdown", root);
+    if (!toggle || !dropdown) return;
+
+    const links = $$("a", dropdown);
+    const setOpen = (open) => {
+      root.classList.toggle("lead-menu-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      dropdown.setAttribute("aria-hidden", String(!open));
+      links.forEach((link) => link.setAttribute("tabindex", open ? "0" : "-1"));
+    };
+
+    setOpen(false);
+    const toggleMenu = (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      setOpen(!root.classList.contains("lead-menu-open"));
+    };
+
+    toggle.addEventListener("click", toggleMenu, true);
+    toggle.addEventListener("keydown", (event) => {
+      if (!["Enter", " "].includes(event.key)) return;
+      toggleMenu(event);
+    }, true);
+    links.forEach((link) => link.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("click", (event) => {
+      if (!root.contains(event.target)) setOpen(false);
+    });
+  }
+
+  function applySocialLinks() {
+    const socials = business.socials || [];
+    const match = (platform) => socials.find((url) => String(url).toLowerCase().includes(platform));
+    $$('.elementor-social-icons-wrapper').forEach((wrapper) => {
+      $$('.elementor-grid-item', wrapper).forEach((item) => {
+        const link = $('a', item);
+        if (!link) return;
+        const classes = `${link.className} ${link.getAttribute("aria-label") || ""}`.toLowerCase();
+        if (classes.includes("phone")) {
+          link.href = phoneUrl;
+          item.hidden = !business.phoneHref;
+          return;
+        }
+        if (classes.includes("mail") || classes.includes("email")) {
+          link.href = business.email ? `mailto:${business.email}` : "#contact";
+          item.hidden = !business.email;
+          return;
+        }
+        const platform = ["instagram", "facebook", "linkedin", "youtube", "tiktok", "x-twitter", "twitter"].find((name) => classes.includes(name));
+        const url = platform ? match(platform.replace("x-", "")) : "";
+        if (url) link.href = url;
+        item.hidden = !url;
+      });
+    });
+
+    const instagramUrl = match("instagram");
+    if (!instagramUrl) return;
+  }
+
+  function setList(id, values) {
+    const nodes = $$(`.elementor-icon-list-text`, byId(id));
+    nodes.forEach((node, index) => {
+      if (values[index]) node.textContent = values[index];
+      else node.closest("li")?.setAttribute("hidden", "");
+    });
+  }
+
+  function applyHero() {
+    const hero = data.hero || {};
+    setText("h2", hero.title, byId("73d5550"));
+    setList("3e1801a", [hero.tagline, hero.body]);
+    setList("6f05108", hero.points || []);
+    setList("fcd093a", [hero.closing]);
+    setList("6a5a714", [hero.tagline, hero.body, ...(hero.points || []), hero.closing]);
+
+    const rail = byId("7e14068");
+    if (!rail) return;
+    applySocialLinks();
+  }
+
+  function applyServices() {
+    const intro = data.servicesIntro || {};
+    const introWidget = byId("adbcbf3");
+    setText("h2", intro.title, introWidget);
+    const description = $(".elementor-cta__description", introWidget);
+    if (description) {
+      description.textContent = intro.text || "";
+      const strong = document.createElement("strong");
+      strong.textContent = " Services:";
+      description.append(document.createElement("br"), document.createElement("br"), strong);
+    }
+    const ids = ["f0c1250", "c64d2da", "084792e", "e034eaf", "4792e70"];
+    ids.forEach((id) => { const card = byId(id); if (card) card.hidden = true; });
+
+    const section = byId("447cf86");
+    if (!section || !introWidget) return;
+    let grid = $(".lead-service-grid", section);
+    if (!grid) {
+      grid = document.createElement("div");
+      grid.className = "lead-service-grid";
+      introWidget.insertAdjacentElement("afterend", grid);
+    }
+    grid.innerHTML = (data.services || []).map((service) => `
+      <article class="lead-service-card">
+        <img loading="lazy" src="${escapeHtml(service.image || "")}" alt="${escapeHtml(service.title || "Pressure washing service")}">
+        <div class="lead-service-card-copy">
+          <h3>${escapeHtml(service.title || "Pressure washing service")}</h3>
+          <p>${escapeHtml(service.text || "")}</p>
+        </div>
+      </article>`).join("") + `
+      <a class="lead-service-call" href="${escapeHtml(phoneUrl)}">${escapeHtml(data.contact?.button || "Request a free estimate")}</a>`;
+  }
+
+  function applyReasons() {
+    setText("h2", `What makes ${business.name || "this local team"} different?`, byId("6fa9203"));
+    const ids = ["ce85b86", "39d63b8", "48a3dd9", "29d416c", "16c2960"];
+    const reasonIcons = ids.map((id) => $(".elementor-icon-box-icon", byId(id))?.innerHTML || "");
+    ids.forEach((id, index) => {
+      const card = byId(id);
+      const reason = (data.reasons || [])[index];
+      if (!card || !reason) return;
+      setText(".elementor-icon-box-title span", reason.title, card);
+      const text = reason.title === "Clear and direct contact"
+        ? "Call or email the business using the verified public contact details shown below."
+        : reason.text;
+      setText(".elementor-icon-box-description", text, card);
+    });
+
+    const section = byId("94fd70b");
+    if (!section) return;
+    ids.forEach((id) => { const card = byId(id); if (card) card.hidden = true; });
+    const originalButton = byId("b46515b");
+    if (originalButton) originalButton.hidden = true;
+    let grid = $(".lead-reasons-grid", section);
+    if (!grid) {
+      grid = document.createElement("div");
+      grid.className = "lead-reasons-grid";
+      section.append(grid);
+    }
+    grid.innerHTML = (data.reasons || []).map((reason, index) => `<article class="lead-reason-card"><span class="lead-reason-icon" aria-hidden="true">${reasonIcons[index] || ""}</span><span class="lead-reason-index">0${index + 1}</span><h3>${escapeHtml(reason.title || "Local exterior care")}</h3><p>${escapeHtml(reason.text || "")}</p></article>`).join("");
+    let cta = $(".lead-reasons-cta", section);
+    if (!cta) {
+      cta = document.createElement("a");
+      cta.className = "lead-reasons-cta";
+      cta.href = phoneUrl;
+      grid.insertAdjacentElement("afterend", cta);
+    }
+    cta.textContent = data.contact?.button || "Request a free estimate";
+  }
+
+  function removeAbout() {
+    const section = byId("0b46388");
+    if (section) section.remove();
+    $$('a[href="#about"]').forEach(link => link.closest("li")?.remove());
+  }
+
+  function applyReviews() {
+    const host = $(".elementor-shortcode", byId("23289e5"));
+    const score = Number(business.rating);
+    const count = Number(business.reviewCount);
+    const hasRating = score > 0 && count > 0 && business.directoryUrl;
+    setText("h2", hasRating ? "Customer feedback" : "Find the business online", byId("9041581"));
+    if (host) host.innerHTML = `<div class="lead-review-panel"><div class="lead-review-summary">
+      <div><strong>${hasRating ? `${escapeHtml(score)} / 5` : escapeHtml(business.name)}</strong>
+      <small>${hasRating ? `Based on ${escapeHtml(count)} public ${count === 1 ? "review" : "reviews"} in the directory listing.` : "Check the public business listing for further details."}</small></div>
+      ${business.directoryUrl ? `<a href="${escapeHtml(business.directoryUrl)}" target="_blank" rel="noopener">View business listing</a>` : ""}
+    </div></div>`;
+    const oldSummary = byId("b7d38f7");
+    if (oldSummary) oldSummary.hidden = true;
+  }
+
+  function escapeHtml(value) {
+    const node = document.createElement("div");
+    node.textContent = String(value ?? "");
+    return node.innerHTML;
+  }
+
+  function applyAreas() {
+    const root = byId("5cb10d4");
+    if (!root) return;
+    const city = escapeHtml(business.city);
+    root.innerHTML = `<section class="lead-local-map" aria-label="Location and service area">
+      <div class="lead-local-map-copy"><span class="lead-local-map-eyebrow">LOCAL TO</span><h2>${city}</h2>
+      <p>Share your postcode with the team to confirm local coverage.</p>
+      <a href="${escapeHtml(business.mapsUrl)}" target="_blank" rel="noopener">View on Google Maps</a></div>
+      <a class="lead-local-map-preview" href="${escapeHtml(business.mapsUrl)}" target="_blank" rel="noopener"><strong>${city}</strong><span>Open area map ↗</span></a>
+      <div class="lead-local-map-areas">${(data.areas || []).map(area => `<span>${escapeHtml(area)}</span>`).join("")}</div>
+    </section>`;
+  }
+
+  function applyFaq() {
+    const items = $$(".elementor-toggle-item", byId("d97eb03"));
+    (data.faq || []).forEach((faq, index) => {
+      const item = items[index];
+      if (!item) return;
+      setText(".elementor-toggle-title", faq.question, item);
+      const content = $(".elementor-tab-content", item);
+      if (content) content.textContent = faq.answer;
+    });
+    items.slice((data.faq || []).length).forEach((item) => { item.hidden = true; });
+  }
+
+  function makeFaqInteractive() {
+    const root = byId("d97eb03");
+    if (!root) return;
+    const items = $$(".elementor-toggle-item", root);
+    const setOpen = (item, shouldOpen) => {
+      const title = $(".elementor-tab-title", item);
+      const content = $(".elementor-tab-content", item);
+      if (!title || !content) return;
+      title.classList.toggle("elementor-active", shouldOpen);
+      title.setAttribute("aria-expanded", String(shouldOpen));
+      content.style.display = shouldOpen ? "block" : "none";
+    };
+    items.forEach((item) => {
+      const title = $(".elementor-tab-title", item);
+      if (!title) return;
+      title.setAttribute("tabindex", "0");
+      setOpen(item, false);
+    });
+    const toggle = (title) => {
+      const item = title.closest(".elementor-toggle-item");
+      const isOpen = title.classList.contains("elementor-active");
+      items.forEach((other) => setOpen(other, other === item && !isOpen));
+    };
+    root.addEventListener("click", (event) => {
+      const title = event.target.closest(".elementor-tab-title");
+      if (!title || !root.contains(title)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      toggle(title);
+    }, true);
+    root.addEventListener("keydown", (event) => {
+      if (!["Enter", " "].includes(event.key)) return;
+      const title = event.target.closest(".elementor-tab-title");
+      if (!title || !root.contains(title)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      toggle(title);
+    }, true);
+  }
+
+  function applyContact() {
+    const contact = data.contact || {};
+    setList("57a9299", [contact.eyebrow]);
+    setText("h2", contact.title, byId("7fe99bf"));
+    setText(".elementor-cta__description", contact.text, byId("7fe99bf"));
+    const section = byId("cc97a01");
+    if (section && data.contactImage) {
+      section.style.setProperty("--lead-contact-image", `url("${new URL(data.contactImage, location.href).href}")`, "important");
+      section.style.removeProperty("background-image");
+    }
+  }
+
+  function removeOriginalIntegrations() {
+    $$('script[src*="challenge-platform"], iframe[height="1"][width="1"]').forEach((node) => node.remove());
+  }
+
+  applyTheme();
+  applyIdentity();
+  applyNavigation();
+  makeMobileNavigationInteractive();
+  applyHero();
+  applyServices();
+  applyReasons();
+  removeAbout();
+  applyReviews();
+  applyAreas();
+  applyFaq();
+  makeFaqInteractive();
+  applyContact();
+  removeOriginalIntegrations();
+  $$(".lead-service-card img").forEach(image => {
+    image.addEventListener("error", () => image.remove(), { once: true });
+    if (image.complete && !image.naturalWidth) image.remove();
+  });
+  document.querySelectorAll('a[href^="tel:"]').forEach(link => { if (!business.phoneHref) link.href = "#contact"; });
+})();
