@@ -138,6 +138,17 @@ SERVICE_FOCAL = {
     37542973: (0.50, 0.55),
 }
 
+# Banner largo logo abaixo da secao Local Team/About (pedido do usuario
+# v6): fotos da internet (Pexels, licenca livre) de casas/driveways limpos,
+# em rotacao por empresa. Fonte: https://www.pexels.com/photo/<id>/
+BANNER_IMAGES = [_pexels(8134847), _pexels(8134848), _pexels(8134849), _pexels(8134850)]
+BANNER_FOCAL = {
+    8134847: (0.50, 0.52),   # casa moderna + driveway pavimentado
+    8134848: (0.50, 0.52),   # casa moderna + driveway
+    8134849: (0.50, 0.48),   # casa + gramado/piscina
+    8134850: (0.50, 0.52),   # frente da casa + driveway
+}
+
 # Icones SVG proprios (stroke, 24x24), um por tipo de servico.
 ICONS = {
     "pressure washing": '<path d="M4 20l6-6"/><path d="M13 4l7 7-3 3-7-7z"/><path d="M17 3l4 4M20 10l1.5 1.5M14 2l1 2"/>',
@@ -231,7 +242,7 @@ section.reasons{background:radial-gradient(circle at 50% 0%,color-mix(in srgb,va
 .reason-card p{margin:0;color:#5a5550;font-size:15px;line-height:1.5;text-align:center}
 .reasons-cta{display:flex;width:fit-content;margin:36px auto 0}
 /* About — one photo-and-copy card */
-.about-panel{position:relative;overflow:hidden;width:min(1180px,calc(100% - 80px));min-height:548px;margin:76px auto;border:1px solid color-mix(in srgb,var(--primary) 42%,transparent);border-radius:26px;background:var(--dark);box-shadow:0 18px 46px rgba(20,20,20,.18);display:flex}
+.about-panel{position:relative;overflow:hidden;width:min(1180px,calc(100% - 80px));min-height:548px;margin:76px auto 28px;border:1px solid color-mix(in srgb,var(--primary) 42%,transparent);border-radius:26px;background:var(--dark);box-shadow:0 18px 46px rgba(20,20,20,.18);display:flex}
 .about-photo{flex:0 0 50%;background-image:var(--hero-d);background-size:cover;background-position:72% center;background-repeat:no-repeat}
 .about-copy{flex:0 0 50%;display:flex;align-items:center;padding:50px 58px;color:#fff}
 .about-copy-inner{max-width:475px;font-size:16px;line-height:1.52}
@@ -244,6 +255,9 @@ section.reasons{background:radial-gradient(circle at 50% 0%,color-mix(in srgb,va
 .about-copy li{display:flex;align-items:flex-start;gap:10px}
 .about-copy li::before{content:"✓";flex:0 0 20px;color:var(--accent);font-size:21px;font-weight:700;line-height:1.1;text-align:center}
 .about-close{font-weight:700}
+/* Banner photo below Local Team — wide framed internet photo */
+.about-banner{width:min(1180px,calc(100% - 80px));margin:0 auto 76px;padding:8px;border:1px solid color-mix(in srgb,var(--primary) 64%,transparent);border-radius:26px;background:linear-gradient(145deg,var(--accent) 0%,var(--primary) 37%,var(--dark) 100%);box-shadow:0 11px 0 color-mix(in srgb,var(--primary) 72%,#000),0 24px 42px rgba(20,20,20,.18)}
+.about-banner-photo{height:clamp(300px,34vw,460px);border:1px solid rgba(255,255,255,.84);border-radius:19px;background-size:cover;background-position:center;background-repeat:no-repeat}
 /* Reviews — dark summary bar */
 .review-panel{max-width:1180px;margin:44px auto 0}
 .review-summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px 38px;border:1px solid color-mix(in srgb,var(--primary) 55%,transparent);border-radius:23px;background:linear-gradient(120deg,var(--dark) 0%,color-mix(in srgb,var(--dark) 82%,var(--primary)) 63%,var(--primary) 130%);box-shadow:0 18px 38px rgba(20,20,20,.18);color:#fff}
@@ -350,6 +364,8 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .about-copy h3{font-size:18px}
  .about-copy ul{width:min(100%,290px);margin:0 auto 18px;text-align:left}
  .about-copy li{font-size:13px}
+ .about-banner{width:calc(100% - 24px);margin:18px auto 0;padding:6px;border-radius:18px}
+ .about-banner-photo{height:clamp(210px,62vw,300px);border-radius:13px}
  section.reasons{padding:60px 14px 56px}
  .reasons-grid{grid-template-columns:1fr;margin-top:52px;gap:22px}
  .reason-card{min-height:0;padding:51px 23px 26px}
@@ -441,6 +457,30 @@ def service_photo_css():
         img = ImageEnhance.Sharpness(img).enhance(1.18)
         rules.append(".svcimg-%d{background-image:url(%s)}"
                      % (photo_id, data_uri_webp(img, 68)))
+    return "\n".join(rules)
+
+def banner_photo_css():
+    """Regras .bannerimg-<id>, fotos Pexels embutidas 1280x640 q64."""
+    rules = []
+    for photo_id in BANNER_IMAGES:
+        src = SERVICE_IMG_DIR / ("%d.jpg" % photo_id)
+        img = Image.open(src).convert("RGB")
+        target = 1280 / 640
+        w, h = img.size
+        fx, fy = BANNER_FOCAL.get(photo_id, (0.5, 0.5))
+        if w / h > target:
+            nw = int(h * target)
+            x = min(max(int(w * fx - nw / 2), 0), w - nw)
+            img = img.crop((x, 0, x + nw, h))
+        else:
+            nh = int(w / target)
+            y = min(max(int(h * fy - nh / 2), 0), h - nh)
+            img = img.crop((0, y, w, y + nh))
+        img = img.resize((1280, 640), Image.LANCZOS)
+        img = ImageEnhance.Color(img).enhance(1.04)
+        img = ImageEnhance.Sharpness(img).enhance(1.15)
+        rules.append(".bannerimg-%d{background-image:url(%s)}"
+                     % (photo_id, data_uri_webp(img, 64)))
     return "\n".join(rules)
 
 # ---------------------------------------------------------------- helpers
@@ -671,6 +711,7 @@ def render_company(c, assets, geo):
                esc(title_service(s)),
                esc(SERVICE_COPY.get(s, "Ask us about %s in the %s area." % (s, city)))))
     service_cards = "\n          ".join(cards)
+    banner_class = "bannerimg-%d" % BANNER_IMAGES[variant_seed % len(BANNER_IMAGES)]
 
     reason_icons = [
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
@@ -835,6 +876,7 @@ def render_company(c, assets, geo):
         <p class="about-close">Call <a href="%(href)s" style="color:#fff">%(phone)s</a> to talk through your job.</p>
       </div></div>
     </div>
+    <div class="about-banner"><div class="about-banner-photo %(banner_class)s" role="img" aria-label="Clean exterior and driveway"></div></div>
   </section>
 %(reviews)s
   <section id="contact">
@@ -904,6 +946,7 @@ def render_company(c, assets, geo):
         "tagline": esc("%s — cleaned properly by a local team." % title_service(services[0]) if services else "Cleaned properly by a local team."),
         "services_join": esc(join_en(services)), "checks": checks,
         "service_cards": service_cards, "reason_cards": reason_cards,
+        "banner_class": banner_class,
         "audiences": audiences, "social_rail": social_rail,
         "reviews": reviews_html, "map": map_html, "maps": maps_link,
         "areas": areas_chips, "faq": faq_html,
@@ -1103,7 +1146,7 @@ def build(only=None):
         print("Nenhuma empresa encontrada.", file=sys.stderr)
         return 1
     (OUT / "_shared").mkdir(parents=True, exist_ok=True)
-    (OUT / "_shared" / "site.css").write_text(SITE_CSS.strip() + "\n" + service_photo_css() + "\n", encoding="utf-8")
+    (OUT / "_shared" / "site.css").write_text(SITE_CSS.strip() + "\n" + service_photo_css() + "\n" + banner_photo_css() + "\n", encoding="utf-8")
     (OUT / "_shared" / "site.js").write_text(SITE_JS.strip() + "\n", encoding="utf-8")
     (OUT / "privacy.html").write_text(legal_page("Privacy Policy", PRIVACY_BODY), encoding="utf-8")
     (OUT / "terms.html").write_text(legal_page("Terms of Use", TERMS_BODY), encoding="utf-8")
