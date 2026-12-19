@@ -180,7 +180,7 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .service-photo{aspect-ratio:1.55/1;border-radius:13px 13px 0 0}
  .service-copy{min-height:0;padding:20px 18px 22px}
  .about-panel{width:calc(100% - 24px);min-height:0;margin:36px auto 0;border-radius:14px;flex-direction:column}
- .about-photo{flex:none;height:300px;background-image:var(--hero-m);background-position:center 14%}
+ .about-photo{flex:none;height:300px;background-image:var(--hero-m);background-position:center 5%}
  .about-copy{flex:none;padding:28px 22px 30px;text-align:center}
  .about-copy-inner{margin:0 auto}
  .about-copy h2{max-width:12ch;margin:0 auto 12px;font-size:27px}
@@ -194,7 +194,7 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .review-summary{flex-direction:column;align-items:flex-start;padding:27px 23px}
  .review-summary .btn{width:100%}
  .contact-panel{width:calc(100% - 24px);min-height:0;margin:40px auto 0;border-radius:14px}
- .contact-photo{position:relative;width:100%;height:300px;background-image:var(--hero-m);background-position:center 14%}
+ .contact-photo{position:relative;width:100%;height:300px;background-image:var(--hero-m);background-position:center 5%}
  .contact-copy{width:100%;padding:42px 22px 28px;text-align:center}
  .contact-copy h2{max-width:15ch;margin:0 auto;font-size:27px}
  .contact-copy p{max-width:31ch;margin-left:auto;margin-right:auto;font-size:14px}

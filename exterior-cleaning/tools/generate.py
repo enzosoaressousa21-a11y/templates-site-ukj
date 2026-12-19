@@ -342,7 +342,7 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .service-photo{aspect-ratio:1.55/1;border-radius:13px 13px 0 0}
  .service-copy{min-height:0;padding:20px 18px 22px}
  .about-panel{width:calc(100% - 24px);min-height:0;margin:36px auto 0;border-radius:14px;flex-direction:column}
- .about-photo{flex:none;height:300px;background-image:var(--hero-m);background-position:center 14%}
+ .about-photo{flex:none;height:300px;background-image:var(--hero-m);background-position:center 5%}
  .about-copy{flex:none;padding:28px 22px 30px;text-align:center}
  .about-copy-inner{margin:0 auto}
  .about-copy h2{max-width:12ch;margin:0 auto 12px;font-size:27px}
@@ -356,7 +356,7 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  .review-summary{flex-direction:column;align-items:flex-start;padding:27px 23px}
  .review-summary .btn{width:100%}
  .contact-panel{width:calc(100% - 24px);min-height:0;margin:40px auto 0;border-radius:14px}
- .contact-photo{position:relative;width:100%;height:300px;background-image:var(--hero-m);background-position:center 14%}
+ .contact-photo{position:relative;width:100%;height:300px;background-image:var(--hero-m);background-position:center 5%}
  .contact-copy{width:100%;padding:42px 22px 28px;text-align:center}
  .contact-copy h2{max-width:15ch;margin:0 auto;font-size:27px}
  .contact-copy p{max-width:31ch;margin-left:auto;margin-right:auto;font-size:14px}
@@ -516,6 +516,37 @@ def hero_uri(path, max_w):
     if img.width > max_w:
         img = img.resize((max_w, round(img.height * max_w / img.width)), Image.LANCZOS)
     return data_uri_webp(img, 72), img.size
+
+# Centro horizontal real do profissional em cada foto mobile (fracao da
+# largura), conferido visualmente na folha de contato das 29 fotos: todos
+# ficam um pouco a esquerda do centro, com sobra maior a direita.
+MOBILE_SUBJECT_X = {
+    "UK0002": 0.44, "UK0003": 0.45, "UK0004": 0.48, "UK0005": 0.43,
+    "UK0006": 0.44, "UK0007": 0.44, "UK0008": 0.44, "UK0009": 0.45,
+    "UK0010": 0.46, "UK0011": 0.44, "UK0012": 0.45, "UK0013": 0.46,
+    "UK0014": 0.46, "UK0015": 0.43, "UK0016": 0.46, "UK0017": 0.43,
+    "UK0018": 0.43, "UK0019": 0.47, "UK0020": 0.44, "UK0021": 0.45,
+    "UK0022": 0.44, "UK0023": 0.44, "UK0024": 0.44, "UK0025": 0.45,
+    "UK0026": 0.47, "UK0027": 0.44, "UK0028": 0.45, "UK0029": 0.48,
+    "UK0030": 0.45,
+}
+
+def hero_mobile_uri(path, code):
+    """Foto mobile (About/CTA): recorte mais fechado, centrado no profissional.
+
+    Mantem 84% da largura em volta do centro real do profissional de cada
+    empresa, removendo principalmente a sobra da direita; espacos laterais
+    ficam equilibrados e minimos. Altura integral para o cover nao cortar
+    cabeca/maos. Leve nitidez para compensar o zoom.
+    """
+    img = Image.open(path).convert("RGB")
+    w, h = img.size
+    crop_w = round(w * 0.84)
+    cx = MOBILE_SUBJECT_X.get(code, 0.45) * w
+    left = min(max(round(cx - crop_w / 2), 0), w - crop_w)
+    img = img.crop((left, 0, left + crop_w, h))
+    img = ImageEnhance.Sharpness(img).enhance(1.12)
+    return data_uri_webp(img, 80), img.size
 
 # ---------------------------------------------------------------- geocode
 def geocode(address, cache):
@@ -1096,7 +1127,7 @@ def build(only=None):
         hero_m_src = HEROS / ("%s-mobile.webp" % code)
         logo, logo_size = logo_uri(logo_src)
         hero_d, hero_d_size = hero_uri(hero_d_src, 1600)
-        hero_m, hero_m_size = hero_uri(hero_m_src, 780)
+        hero_m, hero_m_size = hero_mobile_uri(hero_m_src, code)
         geo = geocode(c["address_display"], cache) if c["address_display"] else None
         page = render_company(c, {"logo": logo, "hero_d": hero_d, "hero_m": hero_m}, geo)
         folder = OUT / slug
