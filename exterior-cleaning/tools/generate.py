@@ -98,6 +98,31 @@ SERVICE_COPY = {
     "soft wash": "A gentler soft-wash clean for more delicate exterior surfaces.",
 }
 
+# Fotos de servico da internet (Pexels, licenca livre de uso; CDN estavel).
+# Variantes rotacionam por empresa para as previas nao ficarem identicas.
+# IDs de fotos do Pexels (licenca livre). Os arquivos baixados ficam em
+# tools/service-images/<id>.jpg e sao embutidos como data URI WebP no
+# _shared/site.css (classes .svc-<servico>-<variante>), para carregar
+# sempre, sem depender de hotlink. Fonte: https://www.pexels.com/photo/<id>/
+def _pexels(photo_id):
+    return photo_id
+SERVICE_IMAGES = {
+    "pressure washing": [_pexels(10133570), _pexels(3775124)],
+    "jet washing": [_pexels(3775124), _pexels(10133570)],
+    "driveway cleaning": [_pexels(8134820), _pexels(8092378)],
+    "patio cleaning": [_pexels(5696159), _pexels(8134848)],
+    "decking": [_pexels(12234118), _pexels(6123228)],
+    "gutter cleaning": [_pexels(35153375)],
+    "exterior cleaning": [_pexels(7710011), _pexels(186077)],
+    "window cleaning": [_pexels(4767875), _pexels(17041923)],
+    "roof cleaning": [_pexels(34439915), _pexels(37542973)],
+    "block paving": [_pexels(8092378), _pexels(8134846)],
+    "sealing": [_pexels(8134845)],
+    "graffiti removal": [_pexels(10133570), _pexels(3775124)],
+    "soft wash": [_pexels(259588), _pexels(7710011)],
+    "_default": [_pexels(8134820)],
+}
+
 # Icones SVG proprios (stroke, 24x24), um por tipo de servico.
 ICONS = {
     "pressure washing": '<path d="M4 20l6-6"/><path d="M13 4l7 7-3 3-7-7z"/><path d="M17 3l4 4M20 10l1.5 1.5M14 2l1 2"/>',
@@ -173,7 +198,7 @@ h2.section-title{max-width:21ch;margin:0 auto;color:#1a1a1a;font-size:clamp(32px
 .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
 .service-card{overflow:hidden;padding:8px 8px 0;border:1px solid color-mix(in srgb,var(--primary) 64%,transparent);border-radius:22px;background:linear-gradient(145deg,var(--accent) 0%,var(--primary) 37%,var(--dark) 100%);box-shadow:0 11px 0 color-mix(in srgb,var(--primary) 72%,#000),0 24px 42px rgba(20,20,20,.18);transform:perspective(900px) rotateX(.8deg) translateY(-2px);transition:transform .2s,box-shadow .2s}
 .service-card:hover{transform:perspective(900px) rotateX(0) translateY(-6px)}
-.service-photo{aspect-ratio:1.45/1;border:1px solid rgba(255,255,255,.84);border-radius:15px 15px 0 0;background-image:var(--hero-d);background-size:230% auto;background-repeat:no-repeat}
+.service-photo{aspect-ratio:1.45/1;border:1px solid rgba(255,255,255,.84);border-radius:15px 15px 0 0;background-size:cover;background-position:center;background-repeat:no-repeat}
 .service-copy{min-height:162px;padding:22px 20px 24px;border-radius:0 0 14px 14px;background:linear-gradient(145deg,#fff 0%,var(--tint) 100%)}
 .service-copy h3{margin:0 0 10px;color:#1e1a17;font-size:22px;font-weight:750;letter-spacing:-.55px;line-height:1.18}
 .service-copy p{margin:0;color:#5a5550;font-size:14px;line-height:1.56}
@@ -285,11 +310,9 @@ footer.site{background:#fff;padding:64px 20px 40px;text-align:center;border-top:
  nav.main a{display:block;padding:12px 14px;font-size:15px;border-radius:5px}
  .burger{display:flex}
  .hero-panel{width:calc(100% - 24px);min-height:0;margin:0 auto 28px;border-radius:14px;display:flex;flex-direction:column;background:var(--dark)}
- .hero-media{position:relative;height:300px;order:2;flex:none;background:none}
- .hero-media img{display:block}
- .hero-media img{object-position:center 18%}
+ .hero-media{display:none}
  .hero-shade{display:none}
- .hero-content{order:1;width:100%;max-width:none;padding:26px 20px 24px;text-align:center}
+ .hero-content{order:1;width:100%;max-width:none;padding:38px 22px 36px;text-align:center}
  .hero-content h1{max-width:11.5ch;margin:0 auto;font-size:clamp(27px,7.7vw,31px);font-weight:650;line-height:1.04;letter-spacing:-.7px;text-wrap:balance}
  .hero-tagline{font-size:15px}
  .hero-sub{font-size:13px;margin-left:auto;margin-right:auto}
@@ -371,6 +394,31 @@ SITE_JS = r"""
 })();
 """
 
+
+
+SERVICE_IMG_DIR = Path(__file__).resolve().parent / "service-images"
+
+def service_photo_css():
+    """Regras .svc-* com as fotos do Pexels embutidas (WebP 760x520)."""
+    rules = []
+    for service, ids in SERVICE_IMAGES.items():
+        if service == "_default":
+            continue
+        slug = re.sub(r"[^a-z0-9]+", "-", service)
+        for variant, photo_id in enumerate(ids):
+            src = SERVICE_IMG_DIR / ("%d.jpg" % photo_id)
+            img = Image.open(src).convert("RGB")
+            # crop central para 760x520 (proporcao do card)
+            target = 760 / 520
+            w, h = img.size
+            if w / h > target:
+                nw = int(h * target); x = (w - nw) // 2; img = img.crop((x, 0, x + nw, h))
+            else:
+                nh = int(w / target); y = (h - nh) // 2; img = img.crop((0, y, w, y + nh))
+            img = img.resize((640, 438), Image.LANCZOS)
+            rules.append(".svc-%s-%d{background-image:url(%s)}"
+                         % (slug, variant, data_uri_webp(img, 60)))
+    return "\n".join(rules)
 
 # ---------------------------------------------------------------- helpers
 def esc(s):
@@ -555,14 +603,17 @@ def render_company(c, assets, geo):
     ]
     checks = "".join("<li>%s<span>%s</span></li>" % (CHECK, t) for t in check_items)
 
-    positions = ["72% 18%", "96% 84%", "88% 96%", "58% 88%", "100% 30%", "66% 40%"]
     cards = []
+    variant_seed = int(c["code"][2:]) if c["code"][2:].isdigit() else 0
     for i, s in enumerate(services):
+        options = SERVICE_IMAGES.get(s, SERVICE_IMAGES["_default"])
+        variant = (variant_seed + i) % len(options)
+        svc_class = "svc-" + re.sub(r"[^a-z0-9]+", "-", s) + "-%d" % variant
         cards.append(
-            '<article class="service-card"><div class="service-photo" role="img" '
-            'aria-label="%s by %s" style="background-position:%s"></div>'
+            '<article class="service-card"><div class="service-photo %s" role="img" '
+            'aria-label="%s"></div>'
             '<div class="service-copy"><h3>%s</h3><p>%s</p></div></article>'
-            % (esc(title_service(s)), esc(name), positions[i % len(positions)],
+            % (svc_class, esc(title_service(s)),
                esc(title_service(s)),
                esc(SERVICE_COPY.get(s, "Ask us about %s in the %s area." % (s, city)))))
     service_cards = "\n          ".join(cards)
@@ -682,11 +733,7 @@ def render_company(c, assets, geo):
 <main id="main">
   <div class="hero" id="top">
     <div class="hero-panel">
-      <div class="hero-media">
-        <picture>
-          <img src="%(hero_m)s" alt="Exterior cleaning work by %(name)s in %(city)s" fetchpriority="high">
-        </picture>
-      </div>
+      <div class="hero-media" aria-hidden="true"></div>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content">
         <h1>%(h1)s</h1>
@@ -1002,7 +1049,7 @@ def build(only=None):
         print("Nenhuma empresa encontrada.", file=sys.stderr)
         return 1
     (OUT / "_shared").mkdir(parents=True, exist_ok=True)
-    (OUT / "_shared" / "site.css").write_text(SITE_CSS.strip() + "\n", encoding="utf-8")
+    (OUT / "_shared" / "site.css").write_text(SITE_CSS.strip() + "\n" + service_photo_css() + "\n", encoding="utf-8")
     (OUT / "_shared" / "site.js").write_text(SITE_JS.strip() + "\n", encoding="utf-8")
     (OUT / "privacy.html").write_text(legal_page("Privacy Policy", PRIVACY_BODY), encoding="utf-8")
     (OUT / "terms.html").write_text(legal_page("Terms of Use", TERMS_BODY), encoding="utf-8")
@@ -1168,9 +1215,11 @@ def validate(rows, full=True):
             problems.append("%s: tel esperado %s nao encontrado" % (r["code"], expected_tel))
         if "noindex" not in low:
             problems.append("%s: sem noindex" % r["code"])
+        if "service-photo svc-" not in text:
+            problems.append("%s: cards de servico sem foto da internet" % r["code"])
         if "../_shared/site.css" not in text or "../_shared/site.js" not in text:
             problems.append("%s: referencia _shared incorreta" % r["code"])
-        if text.count("data:image/webp;base64,") < 3:
+        if text.count("data:image/webp;base64,") < 2:
             problems.append("%s: imagens embutidas insuficientes" % r["code"])
         cfg = json.loads((OUT / r["slug"] / "config.json").read_text(encoding="utf-8"))
         for key, src in (("logo", LOGOS / ("%s.png" % r["code"])),
